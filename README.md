@@ -171,3 +171,19 @@ block. Lesson 7's optional extensions say which lines to replace, how to undo (C
 how to make Scratch.java. Each lesson and drill box has an "On a Mac" line.
 New group: `validation/walkthrough_checks.py` follows those steps literally in the shipped
 files and requires the pages' outputs. Evidence: reviews/route-fixes-2026-10-16/early-lessons-2026-11-12/.
+
+## Practice robot dashboard and SystemCore status — 10 December 2026
+
+New reference page `robot-dashboard.html`: the practice robot's Elastic dashboard guide (Pre-Match,
+Driver, Cameras, Last Run, PDH and Wheels tabs, and the printable pre-match card). It is a copy of
+`docs/pre-match-tab.html` from the private `2027Practice` repository, wrapped in the site's header,
+navigation and footer. **Don't edit it by hand:** change the guide in 2027Practice, then run
+`python site/build_robot_dashboard.py` (it reads `%USERPROFILE%\frc\2027Practice\docs\pre-match-tab.html`
+by default; `--check` reports drift). The page's "What has been checked on the real robot" card is
+the `STATUS` list in that script: keep it true as each tab is checked at the robot.
+
+Links in: `lessons.html` (Later in the season), `advanced-7-health-checks.html` (See it on the robot,
+and the mentor note), `practice-bot-transfer.html` (steps 2, 3 and 5), `systemcore-for-students.html`,
+`big-picture.html`, `code-map.html`, `mentor-notes.html`. `systemcore-bench-guide.html` has a new
+December status card (the October one is kept, collapsed, as superseded). Listed under `reference`
+in `../course-route.json`.

@@ -29,8 +29,20 @@
   during build season.</p>
 </header><section class="start-card" id="later-reference"><h2>Later reference: SystemCore bench</h2><p>New to programming? Start with the <a href="lesson-1-setup.html">step-by-step beginner lessons</a>. This page covers later work and is not required for your first few hours.</p><p>Use it with a mentor when the topic becomes relevant. The team-project activities need a separate, tested training repository; SystemCore work uses its own bench setup.</p></section>
 
-<!-- SYSTEMCORE-2027: local alpha pins as reviewed 2026-10-10; verify the complete combination before migration. -->
-<section class="start-card" id="current-status"><h2>Current bench status · reviewed 10 October 2026</h2>
+<!-- SYSTEMCORE-2027: local alpha pins as reviewed 2026-12-10; verify the complete combination before migration. -->
+<section class="start-card" id="current-status"><h2>Current bench status · reviewed 10 December 2026</h2>
+<p>This is mentor reference material. The home lessons use <b>WPILib 2026</b>. Since December the practice robot itself runs on the Raspberry Pi clone. That still does not prove compatibility with the final SystemCore hardware.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">State</th></tr></thead><tbody>
+<tr><td>Practice robot</td><td>The 2026 competition robot's frame with its roboRIO swapped for the Pi 5 clone. It drives on the clone, at full speed, since 9 December 2026. Code: the team's private <code>2027Practice</code> repository. The old 24-inch practice bot was taken apart.</td></tr>
+<tr><td>Pinned toolchain</td><td>WPILib 2027.0.0-alpha-8 (Java 25); Phoenix 6 26.70.0-alpha-2 with 26.70 device firmware; PathPlannerLib 2027.0.0-alpha-4.1; AdvantageKit 27.0.0-alpha-6. The Elastic installed with alpha 8 reports alpha10. Change them together, never one at a time.</td></tr>
+<tr><td>SystemCore image</td><td>Beta 18 on the robot's card, updated from beta 14 over the air on 11 November 2026. A saved beta 15 card image is the fallback.</td></tr>
+<tr><td>CAN</td><td>The swerve devices are on the CANivore, plugged into the Pi's USB. The Pi needs CTRE's two CANivore packages; the beta 18 update removed them, and reinstalling them from the dashboard's Add Packages tile fixed it (9 December). The PDH is on the CAN HAT's CAN0 since 10 December; reading it is still switched off in the code.</td></tr>
+<tr><td>Over-the-air updates</td><td>They work on the beta 15 card layout when the root slot has room: check <code>df -h /</code> first (under about 50%) and clear <code>/home/systemcore/logs</code>. An update resets the boot configuration and removes the CAN bring-up, so redo the CAN recovery afterwards, then check the CANivore packages. The update dialog can wrongly say the update failed: check <code>/etc/os-release</code> on the Pi.</td></tr>
+<tr><td>Still to verify</td><td>Live PDH data, the dashboard layout in Elastic alpha10, and the final SystemCore hardware.</td></tr>
+</tbody></table></div>
+<p>The step-by-step procedures are in the private 2027Practice repository: <code>docs/comp-bot-on-systemcore.md</code> (the controller swap and the CANivore driver check), <code>docs/setup-and-deploy.md</code>, <code>docs/RESTORE-BENCH-SD-CARD.md</code> and <code>docs/SD-CARD-IMAGES.md</code>. What students see at the robot: <a href="robot-dashboard.html">the practice robot's Elastic dashboard</a>.</p>
+<p><b>Superseded:</b> the "do not OTA-update a clone card" rule and the Card A / Card B split, both in the October status below and in the archived notes.</p>
+<details id="october-status"><summary>Status as reviewed 10 October 2026 (superseded)</summary>
 <p>This is mentor reference material. Students continue to use <b>WPILib 2026</b>. The Raspberry Pi clone is a separate experiment; it does not establish compatibility with the final 2027 control system.</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Item</th><th scope="col">Recorded local state</th></tr></thead><tbody>
 <tr><td>Card A</td><td>WPILib alpha-6, image 11; preserved known-working card. Do not modify it.</td></tr>
@@ -42,7 +54,7 @@
 <p>The September statement that AdvantageKit and alpha-7 are mutually exclusive is obsolete. Select the complete pinned combination; successful compilation or construction of a hardware object alone does not prove live device communication.</p>
 <p>Firmware must match the installed Phoenix release. The older “2026 firmware” advice below applied to Phoenix 26.50 alpha-1; it must not be carried into the 26.70 alpha-2 setup, which uses the matching 26.70 firmware family.</p>
 <p><b>Do not OTA-update a clone card.</b> Re-flash the intended test card using the maintained workspace guide and scripts. Keep Card A intact and run only one clone at a time because the cards share a MAC address and hostname. Before any installation, have a mentor check the current workspace handoff and exact device wiring.</p>
-<p>The old setup transcript is retained below for context, including investigated approaches that were superseded. It is <b>not a current installation procedure</b>. Do not use its full boot-config replacement or old vendor table as instructions for Card B.</p></section>
+<p>The old setup transcript is retained below for context, including investigated approaches that were superseded. It is <b>not a current installation procedure</b>. Do not use its full boot-config replacement or old vendor table as instructions for Card B.</p></details></section>
 <details id="september-archive"><summary>Archived September 3 investigation and setup notes — superseded</summary>
 <p><b>Historical snapshot:</b> dates, versions, purchase assumptions and “current” claims below refer to September 3. Use the status above and the maintained workspace guide for present work.</p>
 <div class="box read"><span class="box-tag">Status of this document</span>
@@ -821,7 +833,7 @@ spring.</p>
 
 
 </details>
-</main><footer class="page-footer">Revised September 23, 2026 · Student lessons use WPILib 2026.<br>
+</main><footer class="page-footer">Status revised December 10, 2026 · archived notes from September 2026 · Student lessons use WPILib 2026.<br>
 <a href="team-examples.html">2026 team examples</a> · <a href="git-guide.html">Save and share</a> · <a href="mentor-notes.html">For mentors</a><p class="artwork-credit">Photos and logos: <a href="https://wiredcatrobotics.org/">WiredCats Team 5675</a>. Robot photos show past seasons; lesson diagrams explain the concepts. Character portraits are AI-created learning illustrations. <a href="assets/team/sources.json">Photo sources</a>.</p></footer>
 </div>
 </body>
