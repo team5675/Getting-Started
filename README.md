@@ -183,7 +183,7 @@ by default; `--check` reports drift). The page's "What has been checked on the r
 the `STATUS` list in that script: keep it true as each tab is checked at the robot.
 
 Links in: `lessons.html` (Later in the season), `advanced-7-health-checks.html` (See it on the robot,
-and the mentor note), `practice-bot-transfer.html` (steps 2, 3 and 5), `systemcore-for-students.html`,
+and the mentor note), `practice-bot-transfer.html` (an "At the robot" box with a button at the top, steps 2, 3 and 5, and the footer), `systemcore-for-students.html`,
 `big-picture.html`, `code-map.html`, `mentor-notes.html`. `systemcore-bench-guide.html` has a new
 December status card (the October one is kept, collapsed, as superseded). Listed under `reference`
 in `../course-route.json`.
