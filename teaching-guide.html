@@ -231,6 +231,7 @@ request pipeline think. Use the slow-mode binding identified in your starter’s
 
 <!-- ================================================================ -->
 <h2 id="vision">4. Vision: how the robot knows where it is <span class="key">Vision/*</span></h2>
+<div class="start-card"><b>New to cameras?</b> Try <a href="camera-choices.html">Which cameras should we use?</a> See how a tag gives us a position, what Hailo and Coral can detect and whether a USB camera might help. The team has a choice to make.</div>
 <p>The drivetrain counts wheel rotations to track position ("odometry"). Wheels slip;
 tiny errors add up; two minutes into a match, pure odometry can be off by a meter. The
 fix: cameras that recognize <strong>AprilTags</strong> — barcodes bolted to the field at
@@ -532,15 +533,10 @@ minutes and permanently upgrades what a student can debug.</p>
 same commit. If you can't name what you'd want to see on a graph when it misbehaves,
 you're not done designing it.</p>
 
-<div class="box note"><span class="box-tag">The team's WPILOG Analyzer</span>
-The team's own <em>Unified WPILOG Analyzer</em> (the HTML tool in the project
-knowledge) is intended to read these files. Its v10 timestamp handling was checked against synthetic logs; a real alpha-log compatibility check remains open. Feed it a match
-<code>.wpilog</code> and point its pose sources at <code>Drivetrain/Pose</code> (the
-fused track) and <code>Vision/OdometryOnlyPose</code> (the shadow track that never gets
-vision corrections). The gap shows the difference between two estimates, not measured ground-truth error. It can include wheel drift, bad vision, reset differences and update-rate differences. The planned
-robot keeps both on purpose, anchored to the same seed, precisely so that comparison
-stays meaningful. Heat maps of <code>Power/ChannelPeaks</code> answer "what browned us
-out" without guessing.</div>
+<div class="box note"><span class="box-tag">Log Replay v15.1</span>
+<a href="log-replay.html">Open the team viewer</a> and try the <a href="camera-choices.html#v15">MiBAT E11 walkthrough</a>.
+In Replay, compare the robot and wheel estimates. Look under the field to see whether the two traces start together. The gap can include wheel drift, camera errors, different reset points and update times. An independent field mark lets you check which estimate is closer.
+For the practice robot, check <b>Drive/Pose</b> and <b>Drive/OdometryOnlyPose</b> in Signals. In a power investigation, compare controller brownout flags, voltage and circuit readings at the same time. A current peak alone cannot prove the cause. In the synthetic Practice example, ask why the hub is blank at 8 seconds while controller voltage remains visible. Its 7–9 second gap leaves 11 of 13 seconds for the hub totals. The model needs replies for at least 80% of enabled time and enough variation in the readings. Verification against an actual SystemCore recording remains open.</div>
 
 <!-- ================================================================ -->
 <h2 id="health">8. Power, health checks, and the pre-auto routine <span class="key">Health/*</span></h2>

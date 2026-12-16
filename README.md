@@ -187,3 +187,81 @@ and the mentor note), `practice-bot-transfer.html` (an "At the robot" box with a
 `big-picture.html`, `code-map.html`, `mentor-notes.html`. `systemcore-bench-guide.html` has a new
 December status card (the October one is kept, collapsed, as superseded). Listed under `reference`
 in `../course-route.json`.
+
+## Log Replay v15.1 on the site
+
+Open [Log Replay v15.1](log-replay.html) from the home navigation. The course
+edition runs in the browser and starts with selected MiBAT E3 signals. The
+[five-row log lesson](log-reading-lab.html#replay-v15) keeps its original
+independent exercise. The [camera lesson](camera-choices.html#v15) links
+each of eleven E11 readings to the viewer. Use Examples to switch runs or
+Open logs for a local file. The example menu includes two clearly labeled
+synthetic recordings. The original logs, v11, helper and archives stay local.
+
+The viewer is one self-contained HTML file. Its optional course links need
+the other site pages. Build the course edition from the reviewed v15.1 release
+with `python site/build_log_replay.py` at the workspace root. Use `--check`
+to compare it without writing. Keep the four screenshots in assets with the
+lessons. Update them from the viewer if the display or example data changes.
+The helper for direct controller access is a separate mentor setup. Never
+assume that opening the website connects to SystemCore.
+
+## Optional camera decision guide, 16 December 2026
+
+Students can use [Which cameras should we use?](camera-choices.html) before learning Java.
+Allow about 25 minutes. Students choose two plans, try a failure, check one piece of evidence
+and defend a vote. Use the page's print button to make individual sheets, blank or filled.
+Answers stay in the page until it is closed or reloaded. The lesson requires no account,
+network connection, robot, download or change to the 46 steps.
+
+Allow five more minutes for the [overhead view](camera-choices.html#coverage).
+Have one partner move the numbered cameras, then let the other explain which views
+changed. Each plan opens with Both jobs and remembers its own filter until reset.
+The ring samples one point per degree at a radius of 1 metre. Blind, One view and
+Overlap divide the full 360° among zero, one and at least two working cameras in
+the selected view. Choose Tags only for the partner challenge. Positions, comparisons
+and answers stay in the open page. Reset plan restores that plan's example, clears
+its outage and shows Both jobs again.
+
+The optional [pose fusion discussion](camera-choices.html#fusion) adds about five
+minutes. Trace a tag result from each device to the same drivetrain estimator.
+In [the Plan E network exercise](camera-choices.html#parallel), compare losing
+one USB cable, the shared Pi and the controller’s network link. The delay slider
+uses a simplified halfway correction. These examples illustrate a proposal and
+do not require installing PhotonVision or changing any practice robot software.
+
+Start with the five-minute [MiBAT E11 replay](camera-choices.html#mibat).
+Compare the 2026 field readings with a preview of today's MT1 rule. Ask a
+partner to find the first target, explain why one tag can be ambiguous and
+compare a steady dot with a measured position. Keep `assets/mibat-replay.js`
+and `assets/mibat-replay.css` with the page. The numbers are included in the
+replay, so students don't need to download a log. The map illustrates Elastic.
+The recording cannot establish true position or identify every accepted fix.
+
+The [SystemCore pose lab](camera-choices.html#systemcore) takes about eight
+additional minutes. Try the three cold starts, then replay a drive that began
+with a good MegaTag1 fix. Ask what changes the heading and which camera can
+move our estimate closer to a measured line. The practice snapshot supplies
+the seed checks and uncertainty settings. The gain is a classroom example.
+The separate confidence exercise uses invented trials. No robot is needed.
+
+Keep the page with `assets/camera-choices.css`, `assets/camera-choices.js`,
+`assets/systemcore-pose.css`, `assets/systemcore-pose.js`,
+`assets/camera-coverage.css` and `assets/camera-coverage.js`. Load the coverage
+script before the guide script so it receives the initial camera plan and subsequent
+device changes. Keep the six historical recordings, illustrative
+examples and proposed hardware configurations distinct. Cross-check plan cards against
+the device list and the calculator when changing roles. Hardware labels, calibration,
+price, software and performance require checking before any trial. The team has made
+no purchase decision. The new page has no Java example or new starter.
+
+Entry points are Home, Lessons (Optional, any time), Robot architecture, Advanced 4,
+Camera check in depth and Mentor notes. See `../VALIDATION.md` for the separate
+browser check. Publication stays with Ed.
+
+## Practice robot dashboard: update, 16 December 2026
+
+2027Practice turned PDH monitoring on (`PDH_ENABLED = true`, its reads guarded). `robot-dashboard.html`
+was rebuilt from the updated guide (section 10) and its robot-checked card now says the PDH is on
+in code, first reading still to check (`STATUS` in `build_robot_dashboard.py`). The bench status
+card in `systemcore-bench-guide.html` says the same. No code blocks changed.

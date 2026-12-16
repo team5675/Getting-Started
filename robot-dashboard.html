@@ -55,7 +55,7 @@
   is it where the autonomous routine expects, what happened in the last run, and are the wheels
   pointing straight. This guide explains every light and what to do about it.</p>
 </header><section class="start-card" id="later-reference"><h2>Later reference: the practice robot</h2><p>Use this page at the robot, with a mentor. It describes the team's 2027 practice-robot code, <code>2027Practice</code>, which runs on the new SystemCore-style controller with pinned WPILib 2027 alpha tools. Your home lessons stay on WPILib 2026; start with the <a href="lessons.html">step-by-step lessons</a> if you're new.</p><p>First time at the robot? Work through <a href="practice-bot-transfer.html">From simulation to the practice bot</a> (step 46) with your mentor, and keep this guide open beside it.</p><p>The robot code itself is private to the team. Team members can find the laptop setup in that repository: <a href="https://github.com/team5675/2027Practice/blob/main/docs/student-laptop-setup.md">docs/student-laptop-setup.md</a> (sign in to GitHub with team access).</p></section>
-<section class="start-card" id="robot-status"><h2>What has been checked on the real robot · 10 December 2026</h2><p>The practice robot is the 2026 competition robot's frame on the new controller. It drives at full speed (9 December 2026). The tabs below are new; this is how far each one has been checked.</p><div class="table-scroll"><table class="status"><thead><tr><th scope="col">Tab</th><th scope="col">Guide section</th><th scope="col">Checked so far</th></tr></thead><tbody><tr><td>Pre-Match</td><td>1–8 and 12</td><td>Its code runs on the robot. Still to check: the layout in this season's Elastic, and the start-position coaching during bring-up (cameras, aiming on both alliances, autos).</td></tr><tr><td>Driver, Cameras, Last Run</td><td>9</td><td>Code reviewed and tested on a computer. Next: carry the robot to a start on both alliances, and compare two Last Run summaries with their logs.</td></tr><tr><td>PDH</td><td>10</td><td>The hub is wired to the new controller (10 December) but still switched off in the code. Its channel list is a draft until someone checks it against the real hub.</td></tr><tr><td>Wheels</td><td>11</td><td>Code reviewed and tested on a computer, not yet run on the robot. Its warning limits are first guesses.</td></tr></tbody></table></div><p>If the robot and this page disagree, believe the robot and tell a mentor, so the page gets fixed.</p></section>
+<section class="start-card" id="robot-status"><h2>What has been checked on the real robot · 16 December 2026</h2><p>The practice robot is the 2026 competition robot's frame on the new controller. It drives at full speed (9 December 2026). The tabs below are new; this is how far each one has been checked.</p><div class="table-scroll"><table class="status"><thead><tr><th scope="col">Tab</th><th scope="col">Guide section</th><th scope="col">Checked so far</th></tr></thead><tbody><tr><td>Pre-Match</td><td>1–8 and 12</td><td>Its code runs on the robot. Still to check: the layout in this season's Elastic, and the start-position coaching during bring-up (cameras, aiming on both alliances, autos).</td></tr><tr><td>Driver, Cameras, Last Run</td><td>9</td><td>Code reviewed and tested on a computer. Next: carry the robot to a start on both alliances, and compare two Last Run summaries with their logs.</td></tr><tr><td>PDH</td><td>10</td><td>Wired to the new controller (10 December) and switched on in the code (16 December). Still to check: the status line says "Answering" on the robot. Its channel list is a draft until someone checks it against the real hub.</td></tr><tr><td>Wheels</td><td>11</td><td>Code reviewed and tested on a computer, not yet run on the robot. Its warning limits are first guesses.</td></tr></tbody></table></div><p>If the robot and this page disagree, believe the robot and tell a mentor, so the page gets fixed.</p></section>
 
 <nav class="toc">
   <a href="#tour">1. A tour of the tab</a>
@@ -1352,10 +1352,15 @@ snapshot) never counts as time over a breaker.</li>
 they were last cleared in the REV Hardware Client, and whether the switchable channel 23 is on.</li>
 </ul>
 
-<div class="box seam"><span class="box-tag">Before it shows real numbers</span>
-The PDH is read through the Pi. Its CAN wires are on the Pi HAT's CAN0 connector now (10 Dec), so
-what's left is to set <code>Constants.Power.PDH_ENABLED = true</code>, deploy, and check the status
-line says "Answering". Until then every tile is gray and says "PDH off". The channel map
+<div class="box seam"><span class="box-tag">Before you trust the numbers</span>
+The PDH is read through the Pi: its CAN wires are on the Pi HAT's CAN0 connector (10 December), and
+the code reads it (<code>Constants.Power.PDH_ENABLED</code> is true since 16 December). After a
+deploy, the status line should say <strong>"Answering"</strong> within a few seconds. If it says
+<strong>"Not answering: PDH ID 44 on CAN_S0"</strong>, check in this order: the PDH's yellow and
+green CAN wires are in the HAT's CAN0 (not CAN1) and not swapped; CAN0 shows traffic on the
+SystemCore dashboard's status page; and the PDH's CAN ID really is 44 (the REV Hardware Client,
+over a USB-C cable to the PDH, shows it). A silent PDH can't affect driving: it only turns this tab
+gray and puts an alert on the Pit tab. The channel map
 (<code>src/main/deploy/pdh-channels.json</code>) is a <strong>draft copied from the 2026 robot</strong>:
 check every channel, breaker label and wire on the real robot, then set
 <code>"verified": true</code>. The tile order on the tab is a guess too: compare it with the labels
@@ -1701,7 +1706,7 @@ there are real numbers to compare against.</div>
 The robot checks the electrons. You check the bolts, the bumpers, and the lights.
 Green across the board means you both did your job.</p>
 
-</main><footer class="page-footer">Copied from the 2027Practice guide · status as of 10 December 2026 · Student lessons use WPILib 2026.<br>
+</main><footer class="page-footer">Copied from the 2027Practice guide · status as of 16 December 2026 · Student lessons use WPILib 2026.<br>
 <a href="lessons.html">Lessons</a> · <a href="advanced-7-health-checks.html">Health checks lesson</a> · <a href="practice-bot-transfer.html">From simulation to the practice bot</a> · <a href="systemcore-bench-guide.html">SystemCore bench</a> · <a href="mentor-notes.html">For mentors</a><p class="artwork-credit">Photos and logos: <a href="https://wiredcatrobotics.org/">WiredCats Team 5675</a>. Robot photos show past seasons; lesson diagrams explain the concepts. Character portraits are AI-created learning illustrations. <a href="assets/team/sources.json">Photo sources</a>.</p></footer>
 </div>
 <script>

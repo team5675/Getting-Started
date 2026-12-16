@@ -1,0 +1,70 @@
+/* Keep this optional activity independent of the coverage planner and vote sheet. */
+#systemcore { margin:32px 0; scroll-margin-top:80px; }
+#systemcore [hidden] { display:none; }
+#systemcore h3 { margin:5px 0 12px; font-size:clamp(23px,3vw,29px); }
+#systemcore h4 { margin:22px 0 6px; font-size:21px; color:var(--ink2); line-height:1.3; }
+#systemcore p, #systemcore li { line-height:1.55; }
+#systemcore .sc-panel {
+  border:1px solid #b7cedd; background:#f3f8fc; border-radius:16px;
+  padding:20px 22px; margin:20px 0; color:var(--ink2);
+}
+#systemcore .sc-panel h4 { margin:0; }
+#systemcore .sc-panel p, #systemcore details p, #systemcore .sc-loop li { font-size:16px; margin:10px 0; }
+#systemcore .sc-panel details { margin:14px 0 0; background:#fff; }
+#systemcore .sc-buttons { display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:12px 0; }
+#systemcore .sc-buttons button {
+  font:inherit; font-size:15px; font-weight:700; color:var(--ocean);
+  background:#fff; border:1px solid #448782; border-radius:9px; padding:8px 13px;
+  min-height:43px; cursor:pointer; line-height:1.25; margin:0;
+}
+#systemcore .sc-buttons button:hover { background:#d5efe9; }
+#systemcore button[aria-pressed=true], #systemcore .sc-buttons button:active { background:var(--ocean); color:#fff; }
+#systemcore :is(input,button):focus-visible { outline:3px solid #b7570a; outline-offset:3px; }
+#systemcore .sc-start-grid, #systemcore .sc-grid, #systemcore .sc-updates, #systemcore .sc-interval {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:18px; align-items:center;
+}
+#systemcore .sc-status, #systemcore .sc-reading, #systemcore .sc-updates div {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:5px; padding:14px 16px;
+  background:white; border-radius:10px; font-size:15px; line-height:1.45; font-variant-numeric:tabular-nums;
+}
+#systemcore .sc-status { border-left:5px solid #b85613; }
+#systemcore .sc-status strong { font-size:19px; color:#85400d; }
+#systemcore .sc-status.sc-ok { border-color:var(--ocean); }
+#systemcore .sc-status.sc-ok strong, #systemcore .sc-updates b { color:var(--ocean); }
+#systemcore .sc-loop { padding-left:24px; }
+#systemcore .sc-loop li { padding-left:5px; }
+#systemcore .sc-loop li::marker { color:var(--ocean); font-weight:800; }
+#systemcore .sc-grid { grid-template-columns:minmax(0,1.75fr) minmax(230px,1fr); align-items:start; gap:22px; }
+#systemcore .sc-key { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:14px; font-weight:650; margin:4px 0 10px; }
+#systemcore .sc-key span::before {
+  content:""; display:inline-block; width:20px; vertical-align:middle; margin-right:5px; border-top:3px dashed #ae4a0b;
+}
+#systemcore .sc-key span:nth-child(2)::before { border-top:3px solid #02736a; }
+#systemcore .sc-key span:nth-child(3)::before { border-top:2px dotted #435b74; }
+#systemcore .sc-key span:last-child::before {
+  width:9px; height:9px; border:0; background:#6446a2; margin:0 8px 0 2px; transform:rotate(45deg);
+}
+#sc-track { background:#fff; border:1px solid #cddde7; border-radius:11px; }
+#systemcore .sc-reading { background:#113451; color:white; }
+#systemcore .sc-reading b { color:#84f0d3; font-size:17px; }
+#systemcore .sc-grid label { margin-top:7px; }
+#systemcore .sc-controls label:first-child { margin-top:0; }
+#systemcore .sc-controls .sc-buttons { margin-bottom:0; }
+#systemcore .sc-controls .sc-check { display:flex; gap:9px; align-items:center; margin-top:14px; font-size:15px; line-height:1.4; }
+#sc-bias { width:20px; height:20px; margin:0; flex:none; accent-color:var(--ocean); }
+#systemcore .sc-updates { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; margin:15px 0; gap:10px; }
+#systemcore .sc-updates div { align-content:start; border:1px solid #cbdee7; }
+#systemcore .sc-interval svg { max-width:440px; margin:auto; }
+#systemcore details { overflow-wrap:anywhere; }
+@media(max-width:800px) {
+  #systemcore .sc-panel { padding:14px; }
+  #systemcore .sc-grid, #systemcore .sc-start-grid, #systemcore .sc-interval { grid-template-columns:minmax(0,1fr); gap:13px; }
+  #systemcore .sc-start-grid svg { max-width:410px; margin:auto; }
+}
+@media(max-width:560px) {
+  #systemcore .sc-updates { grid-template-columns:minmax(0,1fr); }
+  #systemcore .sc-status, #systemcore .sc-reading, #systemcore .sc-updates div { padding:10px; }
+  #systemcore .sc-controls .sc-buttons button { padding:8px 10px; }
+  #systemcore .sc-grid label { font-size:15px; }
+  #systemcore .sc-panel { padding:13px 10px; }
+}

@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Which cameras should we use? · WiredCats 5675</title>
+<link rel="stylesheet" href="style.css?v=20261014">
+<link rel="stylesheet" href="assets/course.css?v=20261014">
+<link rel="icon" href="assets/team/wired-icon.webp" type="image/webp">
+<link rel="stylesheet" href="assets/identity.css?v=20261014team">
+<link rel="stylesheet" href="assets/route.css?v=20261019">
+<link rel="stylesheet" href="assets/camera-choices.css?v=fusion">
+<link rel="stylesheet" href="assets/camera-coverage.css">
+<link rel="stylesheet" href="assets/systemcore-pose.css">
+<link rel="stylesheet" href="assets/mibat-replay.css">
+<script defer src="assets/course.js?v=20261014"></script>
+<script defer src="assets/camera-coverage.js?v=degrees"></script>
+<script defer src="assets/camera-choices.js?v=fusion"></script>
+<script defer src="assets/systemcore-pose.js"></script>
+<script defer src="assets/mibat-replay.js"></script>
+</head>
+<body data-course-track="explore">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="wrap">
+<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="WiredCats 5675 programming lab home"><img src="assets/team/wired-logo.webp" width="650" height="216" alt=""><span>PROGRAMMING LAB<small>TEAM 5675 · MATTAWAN, MI</small></span></a><a href="index.html">Start here</a><a href="lessons.html">Lessons</a><a href="help.html">Help &amp; words</a><a href="team-examples.html">Team examples</a></nav>
+<main id="main-content" class="vision" tabindex="-1">
+<header class="hero"><img class="lesson-photo" src="assets/team/note-worthy-2024.webp" width="1600" height="1306" alt="" fetchpriority="high"><a class="photo-credit" href="https://wiredcatrobotics.org/our-robots/">Note Worthy · 2024 team robot ↗</a>
+<span class="hero-tag">Team design discussion · No coding needed</span>
+<h1>Which cameras should we use?</h1>
+<p class="lede">We own three Limelight 4s. If we ask one to find objects, who watches the field? Make a case for keeping, rearranging or adding cameras.</p>
+</header>
+<section class="start-card" aria-label="Your task">
+<p><strong>You have a vote.</strong> Work with a partner for about 25 minutes. Use this page and a pencil. You won’t need a robot, a login or a download. The examples run here in your browser.</p>
+<p>First, explain how a robot can know where it is. Then try losing a camera. Finish with a <a href="#decision">recommendation</a> that names a cost, a risk and a test that could change your mind. Spending $0 is a valid choice.</p>
+<p>Have five more minutes? <a href="#coverage">Move the cameras on a robot</a> and see which blind spots you can close.</p>
+<p>For a second five-minute challenge, <a href="#fusion">follow a picture into the robot’s pose estimate</a> and <a href="#parallel">try a Pi failure</a> before you vote.</p>
+<p>Have five minutes? <a href="#mibat">Replay our 2026 MiBAT match</a> from the driver station. Watch the dot move from the corner toward the auto start, then try today’s MegaTag1 rule.</p>
+<p><a href="#sc-start">Watch SystemCore update our location</a> in a six-metre practice drive. Compare wheel drift with one or two camera corrections.</p>
+</section>
+
+<h2 id="jobs">1. What can a picture tell us?</h2>
+<p>Imagine standing in the gym. You know where the doors are, but someone spun you around. You spot a numbered sign beside a door. How could that help you figure out where you are?</p>
+<div class="vc-jobs">
+<article>
+<svg viewBox="0 0 232 140" role="img" aria-labelledby="map-title"><title id="map-title">A robot sits two squares across and one up from a marked corner. Its arrow points right. A line leads to a known sign.</title>
+<defs><pattern id="squares" width="40" height="40" x="30" y="30" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" stroke="#a3becf" stroke-width="2" fill="none"/></pattern></defs>
+<path fill="#e8f3fb" d="M30 30h160v80H30z"/><path fill="url(#squares)" stroke="#acc6d5" d="M30 30h160v80H30z"/>
+<path d="M30 14V110H203" fill="none" stroke="#294661" stroke-width="2.5"/>
+<path d="M30 110H110V70" stroke="#12677d" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>
+<path d="M110 70L190 30" stroke="#99520b" stroke-dasharray="3 3" stroke-width="2"/>
+<g fill="#143556"><rect x="94" y="54" width="32" height="32" rx="6"/><circle cx="30" cy="110" r="4"/></g>
+<path d="M99 67H111V61L122 70L111 79V73H99Z" fill="#a4f3de"/>
+<g fill="#123653" font-size="13" font-weight="700"><text x="59" y="128">2 across</text><text x="120" y="101">1 up</text></g>
+<rect x="174" y="13" width="32" height="32" rx="2" fill="#102338"/><path d="M180 19h8v8h-8zm13 0h7v13h-7zm-13 13h12v7h-12z" fill="white"/>
+</svg>
+<h3>Pose</h3><p><b>Where am I, and which way am I facing?</b> Go two squares across, one up and face right. Those three facts are a pose.</p>
+</article>
+<article>
+<svg viewBox="0 0 232 140" role="img" aria-labelledby="turn-title"><title id="turn-title">The robot faces right. A point on the map lies above and to the right. The robot must turn left.</title>
+<path d="M43 98H211L185 28Z" fill="#e5f5f1"/><path d="M43 98H211" stroke="#517494" stroke-width="2" stroke-dasharray="5 4"/><path d="M43 98L185 28" stroke="#096459" stroke-width="3"/>
+<g fill="none" stroke="#096459"><circle cx="185" cy="28" r="18" stroke-width="2"/><circle cx="185" cy="28" r="10" stroke-width="2"/></g><circle cx="185" cy="28" r="4" fill="#096459"/>
+<rect x="19" y="74" width="48" height="48" rx="8" fill="#143556"/><path d="M27 94H44V85L59 98L44 111V102H27Z" fill="#a4f3de"/>
+<path d="M108 98Q109 86 103 74" stroke="#a34c08" stroke-width="3" fill="none"/><path d="M99 68L112 76L101 82Z" fill="#a34c08"/>
+<g fill="#163b52" font-size="13" font-weight="700"><text x="24" y="35">Turn left</text><text x="120" y="118">Facing now</text></g>
+</svg>
+<h3>Aim</h3><p><b>Which way should I face?</b> Use the robot’s pose and a point on the same map. Here the robot must turn left to face that point.</p>
+</article>
+<article>
+<svg viewBox="0 0 232 140" role="img" aria-labelledby="cup-title"><title id="cup-title">A camera picture of a mug. A box surrounds the mug to mark its location in the picture.</title>
+<rect x="11" y="12" width="210" height="118" rx="8" fill="#dee8ee"/><path d="M11 87H221V122Q221 130 213 130H19Q11 130 11 122Z" fill="#b3c5d1"/>
+<ellipse cx="129" cy="105" rx="53" ry="8" fill="#8a9eac"/>
+<path d="M147 60Q185 56 169 80Q162 90 146 88" fill="none" stroke="#fff" stroke-width="8"/>
+<path d="M94 47L99 97Q123 110 148 97L153 47Z" fill="white"/><ellipse cx="123.5" cy="47" rx="29.5" ry="8" fill="#60798b" stroke="white" stroke-width="4"/>
+<path d="M87 31H181V110H87Z" stroke="#00675e" stroke-width="3" fill="none"/>
+<rect x="87" y="13" width="52" height="20" fill="#00675e"/><text x="96" y="27" font-size="13" font-weight="700" fill="white">Mug</text>
+</svg>
+<h3>Object detection</h3><p><b>What can I see? Where is it in the picture?</b> A box around a mug tells us which way to look. We still need a way to measure distance.</p>
+</article>
+</div>
+<p class="vc-caption">These are classroom sketches. A real AprilTag is a square pattern with an ID that a camera can read. The first sketch uses a made-up sign. Use real AprilTags for testing.</p>
+<details><summary>Try it. If the robot turns in place, which part of its pose changes?</summary><p>Its heading, the direction it faces. The center stays at the same two map coordinates. A tag may move out of the picture even though the robot’s center stayed still.</p></details>
+
+<h2 id="limelight">2. How does a Limelight 4 find us?</h2>
+<p>A <strong>Limelight 4 (LL4)</strong> has a lens, a sensor and its own computer. It takes black-and-white pictures. Its <strong>global shutter</strong> exposes the whole picture at once, which helps keep a square sign from looking skewed as we turn. A long exposure can still blur it.</p>
+<div class="vc-path">
+<div><b>① Read a sign</b><p>The LL4 finds a tag’s four corners and reads its ID. A nearby tag usually fills more of the picture than a faraway one.</p></div>
+<div><b>② Look it up</b><p>A field map tells us where that ID belongs. The tag’s size and the shape of its image help locate the camera.</p></div>
+<div><b>③ Find the center</b><p>We measured where the camera sits and how it tilts. Now we can work from the lens back to the center of the robot.</p></div>
+</div>
+<p><b>Try the math.</b> The camera is 2.0 m straight in front of a wall sign. The robot’s center is another 0.3 m behind the lens. Imagine all three points on one straight line.</p>
+<details><summary>How far is the center from the sign?</summary><p><strong>2.3 m.</strong> The center is farther from the sign than the lens. If we pretend the lens is at the center, we start with a 30 cm error. Turning the camera adds another direction to the problem.</p></details>
+<p><strong>Calibration</strong> means measuring how a particular lens turns directions into pixels, the tiny dots in a picture. A bad lens calibration, a bumped mount or a wrong map can each spoil the answer. Adding cameras won’t fix a wrong map shared by all of them.</p>
+<h3>How our robot keeps track as it moves</h3>
+<ol>
+<li><b>Get started.</b> While the robot stands still and is disabled, a good <b>MegaTag1</b> reading can give us a starting position and heading from the signs.</li>
+<li><b>Keep moving.</b> Wheel sensors measure travel. A twist sensor called the <b>Pigeon gyro</b> measures turns. Wheels can slip, so the estimate can slowly drift away from reality.</li>
+<li><b>Check a new picture.</b> Once we trust the heading, we send it to <b>MegaTag2</b>. It uses that heading with the tags. Our code checks the result and uses good measurements to correct the position. A late or doubtful reading can be rejected. Imagine seeing a sign just as the robot whips around. A blur might be readable, yet its corners may be too fuzzy for a good position.</li>
+</ol>
+<p>Both sides of the field use the same map for aiming. A tag can help us find our position even if the point we want to face is somewhere else. The LL4 can also report the angle to a chosen tag while estimating pose. For example, if a tag is beside a door, pointing at the tag won’t point us at the middle of the doorway.</p>
+
+<h3 id="fusion">If three Limelights disagree, who decides?</h3>
+<p><strong>The robot controller keeps one running estimate.</strong> Combining wheel travel, gyro turns and accepted camera readings is called <strong>pose fusion</strong>. That estimate tells the robot where its center is and which way it faces. Our aiming and driving code can use the same answer.</p>
+<div class="vc-path">
+<div><b>1 · Inside each Limelight</b><p>One picture might show three tags. MegaTag uses their known locations together with that camera’s mount to estimate the robot’s pose. That gives us one reading from that picture. A second Limelight works on its own picture.</p></div>
+<div><b>2 · In our vision code</b><p>Check each new reading once. Is the picture fresh? Was it taken after the last pose reset? Were the tags close enough? Was the robot turning too fast? Does the answer land on the field? Record why we used or skipped it.</p></div>
+<div><b>3 · In the drivetrain</b><p>The <strong>pose estimator</strong> is the part of the drive code that keeps track of motion. It uses an accepted reading at the time of its picture. A clear nearby view of several tags usually gets more influence than one faraway tag.</p></div>
+</div>
+<p><b>Example.</b> The front camera sees two nearby tags. A rear camera reports an old picture. A third camera draws a box around a mug. Only the first picture offers a fresh position correction. We can still use the mug’s direction for a different task.</p>
+<details><summary>Why can’t two agreeing Limelights prove we’re right?</summary>
+<p>In our practice setup, the controller sends the same field-aligned heading to each Limelight for MegaTag2. If the gyro heading starts 10° off, the cameras can share that mistake. A wrong tag map can fool them together too. We rely on the gyro for turns after getting a good starting heading and give camera heading very little influence. We check our result against an independently measured spot.</p>
+<p>Our practice code asks for a fresh MegaTag1 starting fix while disabled. Once the heading is trusted, MegaTag2 helps correct position. The two results from the same picture would share evidence, so we don’t count them as two independent fixes. An LL4 can also use its own motion sensor to help track turns. That is separate from combining several cameras on the robot.</p>
+</details>
+
+<!-- SYSTEMCORE-2027: Recheck the practice seed rules, gyro wiring and estimator on the pinned competition release. -->
+<section id="systemcore" aria-labelledby="sc-title">
+<span class="vc-kicker">Optional lab · 8 minutes</span>
+<h3 id="sc-title">How does SystemCore move our dot on the map?</h3>
+<p>SystemCore is the computer running our Java robot program. Its map needs three numbers for the robot’s <strong>pose</strong> — X, Y and heading. Imagine our robot sitting on a strip of tape. Power comes on. A gyro can tell us how far we turn from here. How would it know which way the tape points on the field?</p>
+<p class="vc-caption">Follow Team 5675’s 2027Practice code. The pictures and numbers below are classroom examples. Use the same blue end of the field as the origin on either alliance. Positive X points toward the red end. Facing that way is 0°. A left turn of a quarter circle gives +90°.</p>
+
+<section id="mibat" class="sc-panel" aria-labelledby="mb-title">
+<span class="vc-kicker">Match replay · 2026 MiBAT · E11 · Blue</span>
+<h4 id="mb-title">The robot is at the start. Why is our dot in the corner?</h4>
+<p>Imagine you’re at the driver station. Your teammates have set the robot by the auto start and switched it on. You can see the robot on the carpet. Now check the screen. Would you trust what you see?</p>
+<p>Step through eleven moments from March 29, 2026. This is a drawing in the style of <a href="robot-dashboard.html#map">our Elastic map</a>, using the robot’s recorded numbers. The <b>purple robot</b> shows where the code thinks it is. The <b>white outline</b> marks the first target of the auto the team eventually chose. We’ve drawn it from the beginning for comparison.</p>
+<p>On our practice robot, <b>MegaTag1 (MT1)</b> can set the starting position and heading. We call this <b>seeding</b>. Then <b>MegaTag2 (MT2)</b> uses that heading to help correct position. When Java updates the pose, it shares the new numbers through NetworkTables. Elastic reads them and redraws the robot. The arrow is the robot’s nose. Its cameras can face other directions.</p>
+<div id="mb-live" hidden>
+<div class="mb-steps">
+<button type="button" id="mb-back">Back</button>
+<label for="mb-step" id="mb-count">Moment 1 of 11</label>
+<button type="button" id="mb-next">Next</button>
+<input id="mb-step" type="range" min="1" max="11" step="1" value="1" aria-label="Match moment">
+</div>
+<div class="mb-grid">
+<div class="mb-screen">
+<div class="mb-time"><b id="mb-mode"></b><span id="mb-clock"></span></div>
+<svg id="mb-map" viewBox="0 0 460 406" role="img" aria-labelledby="mb-map-title mb-desc">
+<title id="mb-map-title">Blue end of the 2026 field drawn from logged positions</title>
+<desc id="mb-desc"></desc>
+<defs>
+<pattern id="mb-floor" width="44" height="44" x="28" y="19" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#385465" stroke-width="1" fill="none"/></pattern>
+<g id="mb-bot"><rect x="-15" y="-15" width="30" height="30" rx="4" fill="#9963de" stroke="#dfccff" stroke-width="2"/><path d="M-8 0H12M3-8L12 0 3 8" fill="none" stroke="white" stroke-width="3.5"/></g>
+</defs>
+<path d="M28 19H435V371H28Z" fill="url(#mb-floor)"/>
+<path d="M435 16H28V371H435" fill="none" stroke="#a6bdce" stroke-width="2"/>
+<path d="M28 16V371" stroke="#4fa6ff" stroke-width="7"/>
+<path d="M392 16V371" stroke="#91a7bb" stroke-dasharray="6 7"/>
+<g stroke="#658695" fill="#29465b"><rect x="205" y="167" width="53" height="53" rx="3"/><path d="M216 17H247V57H216ZM216 330H247V371H216Z"/></g>
+<g font-size="15" font-weight="700" fill="#e0f2ff" text-anchor="middle">
+<text x="231" y="199">HUB</text><text x="19" y="268" transform="rotate(-90 19 268)">BLUE</text>
+<text x="12" y="119">+Y</text><text x="401" y="394">+X</text>
+<text x="76" y="394">(0, 0)</text><text x="309" y="357" font-weight="500">1 m grid</text>
+</g>
+<g id="mb-sights"></g>
+<g id="mb-ghost" visibility="hidden"><circle r="9" stroke="#ffc35b" stroke-width="4" fill="#25354e"/><path d="M-5 0H5M0-5V5" stroke="#ffc35b" stroke-width="2"/></g>
+<g id="mb-purple"><use href="#mb-bot"/></g>
+<g id="mb-white" fill="none" stroke="white" stroke-width="2.5"><rect x="-19" y="-19" width="38" height="38" rx="3"/><path d="M13 0H25" stroke-width="4"/></g>
+<g id="mb-zoom" visibility="hidden">
+<rect x="274" y="177" width="162" height="160" rx="10" fill="#081b2c" stroke="#8cacbd"/>
+<g stroke="#375266"><path d="M295 212V302M325 212V302M355 212V302M385 212V302M415 212V302M295 228H415M295 258H415M295 288H415"/></g>
+<g text-anchor="middle" font-size="16" font-weight="700" fill="#fff">
+<text x="355" y="201">10 cm grid</text><text x="355" y="324" id="mb-zoom-name">Auto target</text>
+</g>
+<g id="mb-goal"><rect x="348" y="251" width="14" height="14" fill="none" stroke="#fff" stroke-width="3"/></g>
+<path id="mb-camera" d="M355 248l10 10-10 10-10-10Z" fill="#60e5ff"/>
+<circle id="mb-zoom-dot" r="7" fill="#bb85ff" stroke="#401d70" stroke-width="1.5"/>
+</g>
+</svg>
+<div class="mb-legend"><span>Estimate</span><span>Auto start</span><span>Tags</span><span id="mb-wheel-key" hidden>Wheels + gyro</span></div>
+</div>
+<div class="mb-reading" role="status">
+<span class="vc-kicker" id="mb-kind"></span>
+<strong id="mb-head"></strong>
+<div id="mb-pos"></div>
+<b id="mb-seen"></b>
+<p id="mb-story"></p>
+<div id="mb-watch"></div>
+</div>
+</div>
+<div class="mb-nav">
+<button type="button" id="mb-restart">Power on</button>
+<button type="button" id="mb-hub">Hub tags</button>
+<button type="button" id="mb-auto">Auto</button>
+<button type="button" id="mb-turn">Left turn</button>
+</div>
+<p><a id="mb-open" href="log-replay.html?run=E11&amp;moment=1" target="_blank" rel="noopener">Open recorded moment 1 in Log Replay v15.1 ↗</a> · <a href="#v15">How to read it</a></p>
+<div id="mb-preview">
+<label for="mb-model"><input type="checkbox" id="mb-model"> Try today’s MT1 rule on these startup pictures</label>
+<p>Choose Power on and tap Next. The preview starts at zero and checks only the pictures shown here. Assume a fresh seed request, a working camera and all other checks passing. At auto, the preview ends and we show the recording again. Our practice robot keeps its trusted heading.</p>
+</div>
+</div>
+<noscript><p>At 10.50 s the dot sits near (0, 0). At 22.98 s the climber camera sees tower tag #32. Its ambiguity is 0.79, above today’s 0.20 single-tag limit. At 24 s the recorded dot has moved partway to (2.14, 3.32). At 50 s the Hailo camera sees hub tags 21, 24, 25 and 26. Its MT1 reading is (3.48, 5.70, −44°). The recorded field dot is nearby at (3.47, 5.67).</p>
+<p>At auto start the dot is about 11 cm from the first target. At +1.20 s no camera reports a tag. At +3.25 s the climber sees #22. Later, while the shooter camera sees hub tag #24, the dot moves about 9 cm with little wheel motion. In driver control a 31° left turn brings trench tag #23 into the shooter camera’s view.</p></noscript>
+<p><b>Take the driver’s seat.</b> Before auto, compare the purple nose and the white outline. Then read <a href="robot-dashboard.html#routine">Position, Heading and Vision on Pre-Match</a>. If the screen says “Position unverified,” tell the drive team. A dot on a map can be wrong. During a run, the <a href="robot-dashboard.html#driver-tab">Driver tab</a> tells you whether vision is updating or the robot is relying on wheels.</p>
+<h4 id="v15">Find the same picture in Log Replay v15.1</h4>
+<p><a href="log-replay.html?run=E11&amp;moment=4" target="_blank" rel="noopener"><b>Open E11 at 50 seconds ↗</b></a> in a new tab. Both study files are built in. Choose <b>Replay</b> and use the <b>E11 moment</b> menu at the top to jump between the same eleven stops. The viewer shows the recording even if you tried today’s MT1 rule above.</p>
+<div class="mb-viewer">
+<figure>
+<a href="assets/e11-field.png" target="_blank" rel="noopener"><img src="assets/e11-field.png" alt="Log Replay field at 50 seconds. A green robot points down and right near the blue hub. The path also runs from the origin." loading="lazy"></a>
+<figcaption><b>Read the arrow.</b> The green robot here is the purple estimate above. The lines cover the selected time range, including later travel. That line from the corner can show the estimate changing while disabled. The white planned start is an overlay we added to the lesson.</figcaption>
+</figure>
+<div>
+<figure>
+<a href="assets/e11-tags.png" target="_blank" rel="noopener"><img src="assets/e11-tags.png" alt="Camera sightings at 50 seconds. Climber has 32, Hailo has four hub tags and shooter has no tags. Coral has settings only." loading="lazy"></a>
+<figcaption><b>Count the IDs.</b> In Camera sightings, hailo has four tags in one picture. Climber has #32. The extra coral row says “Settings only.” This recording has configuration data for that name but no tag stream to compare.</figcaption>
+</figure>
+<p>Check that <b>Field</b> beside <b>Robot path</b> says <b>2026 welded</b>. This also selects the field in Cameras &amp; tags. Camera angles are drawings. Use the ID list for sightings. E11 records sightings. It has no acceptance counter to tell us whether Java used a picture. In the separate Practice example, search Signals for <b>Vision/front/AcceptedCount</b>. Open either screenshot to enlarge it.</p>
+</div>
+</div>
+<p><b>Why does Raw gap say 6.66 m when auto begins?</b> Try <a href="log-replay.html?run=E11&amp;moment=5" target="_blank" rel="noopener">moment 5</a>. The wheel estimate still starts near (0, 0). Our lesson shifts the amber marker to the robot’s starting point. In v15.1, open <b>Do the two estimates start together?</b> under the map. E11’s wheel value was last saved 0.27 s earlier. The viewer needs both readings less than 0.25 s old, so matching is unavailable. The starting gap includes different origins. It doesn’t mean the wheels slipped six metres.</p>
+<p><b>Partner check.</b> Open <a href="log-replay.html?run=E11&amp;moment=8" target="_blank" rel="noopener">moment 8</a>. Write down X and Y under the map. Which camera sees #24? Switch to <b>9 · After shift</b>. Which coordinate changed more? Then compare moments 10 and 11 to find the turn.</p>
+<details><summary>Check the two movements</summary>
+<p>From 219.646 to 221.146 seconds, X goes from 3.39 to 3.48 m. Y goes from 5.46 to 5.44 m. The shooter camera reports #24 at both stops. Later, heading changes from −178.3° to −147.3° and #23 appears on the shooter row. These are clues. The complete camera readings used in the lesson come from the original team log. The viewer’s smaller example leaves out the MT1 and MT2 packets.</p>
+</details>
+<details><summary>The dot looks steady. Are we at the right start?</summary>
+<p>In the last five seconds before E11 auto, we sampled the robot’s X reading once per second. The display would hardly seem to move.</p>
+<div class="mb-samples" aria-label="Five recorded X readings before autonomous">
+<div>5 s before<b>3.471 m</b></div><div>4 s before<b>3.471 m</b></div><div>3 s before<b>3.471 m</b></div><div>2 s before<b>3.466 m</b></div><div>1 s before<b>3.465 m</b></div>
+</div>
+<p>The readings span less than 7 mm. The planned start is at X = 3.537 m. Even the largest reading is about 7 cm short along X. Include Y and the estimate is about 11 cm from the plan when auto begins. A steady dot can still be in the wrong place. These readings share the same sensors and history. To test accuracy, compare with an independently measured mark over several fresh setups.</p>
+</details>
+<details><summary>Which E11 picture would get more say in today’s Java code?</summary>
+<p>Compare the Hailo camera at auto start with the shooter camera after the turn. The Hailo view had <b>four hub tags at 1.44 m</b> on average. The shooter view had <b>one trench tag at 3.43 m</b>. If both MT2 pictures pass our checks, today’s rule gives them uncertainties of about <b>29 cm</b> and <b>101 cm</b> respectively. The closer four-tag picture gets more influence. Those numbers describe the trust we assign. Neither measures how far the robot actually missed.</p>
+<p>Think back to tag #32. Its <b>ambiguity</b> asked whether one tag gave two plausible starting poses. That check helps us decide whether to seed at all. After a seed, <b>uncertainty</b> helps decide how much an accepted position should move the dot. A <a href="#sc-confidence">confidence interval</a> answers a third question using repeated independent tests. This log alone doesn’t tell us the true position on the carpet.</p>
+</details>
+<details><summary>What comes from the log, and what did we add?</summary>
+<p>We sampled the team’s 2026 MiBAT elimination match E11. Times count from the start of the FRC log. Auto and driver times count from their separate enable signals. We skip ahead between moments. The first available field reading is already several seconds into the file. The power switch and exact starting spot are part of the story.</p>
+<p>The purple marker uses <b>Field/Robot</b>. Its nose shows heading. The white outline uses the first <b>PathPlanner/targetPose</b> for LeftBumpShootOnce, first published just after auto began. The display shows the blue end of the field with enlarged markers. Blue squares indicate selected <a href="https://firstfrc.blob.core.windows.net/frc2026/Manual/HTML/2026GameManual.htm">2026 tag locations</a> from the <a href="https://raw.githubusercontent.com/wpilibsuite/allwpilib/v2026.2.2/apriltag/src/main/native/resources/edu/wpi/first/apriltag/2026-rebuilt-welded.json">welded layout</a>. Camera names identify the mounts. A Hailo sighting here is a Limelight tag result.</p>
+<p>During auto we shift <b>Field/OdometryOnly</b> to start at the same X and Y as the purple dot. Both headings already nearly agree. The amber marker shows the distance the wheels and gyro would carry that estimate. Their separation can reveal drift or other disagreement. We can’t say which is right without a measured reference.</p>
+<p>We used the most recent samples at each stop. Cameras and the robot publish at different times. Tag lists and Limelight MT1 and MT2 outputs tell us what the cameras reported. The log doesn’t identify the exact seed or prove which picture Java accepted. Today’s SystemCore and Elastic examples show how we would handle those observations now.</p>
+</details>
+</section>
+
+<p><b>Now try the same decision on SystemCore.</b> Imagine E11’s tower tag and hub tags are the pictures available at startup. Test the choices below. Then change the heading and camera trust on a simple practice drive where we actually know the correct path.</p>
+<div class="sc-panel" id="sc-start">
+<h4>1 · Get a starting pose while disabled</h4>
+<p>A <b>seed</b> is a starting value. While the robot is disabled, the motors are off and Java is still running. A Limelight can use the tag map, the picture and its measured mounting position to work out all three numbers with <strong>MegaTag1 (MT1)</strong>. It can do this before we know our field heading.</p>
+<div id="sc-boot" hidden>
+<p>Replay the same startup with different views. Which picture would you trust?</p>
+<div class="sc-buttons" role="group" aria-label="Choose the picture available at power on">
+<button type="button" data-view="none" aria-pressed="true">No tags</button>
+<button type="button" data-view="one" aria-pressed="false">One unclear tag</button>
+<button type="button" data-view="two" aria-pressed="false">Two clear tags</button>
+</div>
+<div class="sc-start-grid">
+<svg viewBox="0 0 342 173" role="img" aria-labelledby="sc-map-title sc-map-desc">
+<title id="sc-map-title">Overhead view of the stationary practice robot</title>
+<desc id="sc-map-desc">No tags visible. The field pose is unknown.</desc>
+<defs>
+<pattern id="sc-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 34V0H34" stroke="#355368" fill="none"/></pattern>
+<g id="sc-tag"><rect width="26" height="26" fill="#fff" rx="1"/><path fill="#122938" fill-rule="evenodd" d="M3 3H23V23H3Z M7 7H12V12H7Z M15 7H19V17H15Z M7 15H15V19H7Z"/></g>
+</defs>
+<rect width="342" height="173" rx="12" fill="#112f47"/>
+<rect width="342" height="173" rx="12" fill="url(#sc-grid)"/>
+<path d="M26 26V144H311" fill="none" stroke="#9fc2da" stroke-width="1.5"/>
+<path d="M21 29L26 18 31 29M309 139L320 144 309 149" fill="#9fc2da"/>
+<g font-size="15" font-weight="700" fill="#d6e9fa"><text x="39" y="26">+Y</text><text x="289" y="164">+X</text></g>
+<path d="M44 84H318" stroke="#cce4f3" stroke-width="3" stroke-dasharray="9 5"/>
+<text x="170" y="129" font-size="15" fill="#e0eef6">Tape line</text>
+<g id="sc-ray-one" visibility="hidden"><path d="M120 84 289 29" stroke="#ffce72" stroke-width="2.5" stroke-dasharray="5 4"/><use href="#sc-tag" x="282" y="16"/></g>
+<g id="sc-ray-two" visibility="hidden"><path d="M120 84 289 119" stroke="#6eefce" stroke-width="2.5"/><use href="#sc-tag" x="282" y="105"/></g>
+<g transform="translate(93 84)">
+<rect x="-27" y="-26" width="54" height="52" fill="#3979ad" stroke="#e3f3ff" stroke-width="2" rx="7"/>
+<path d="M-21-25h14m14 0h14M-21 25h14m14 0h14" stroke="#061a28" stroke-width="10"/>
+<path d="M-14 0H12M3-9l10 9-10 9" fill="none" stroke="white" stroke-width="4"/>
+<rect x="24" y="-6" width="8" height="12" fill="#ffc164" rx="2"/>
+</g>
+<g id="sc-pin" visibility="hidden"><circle cx="93" cy="84" r="41" stroke="#6eefce" stroke-width="2" fill="none"/><text x="143" y="57" font-size="16" font-weight="700" fill="#6eefce">0°</text></g>
+</svg>
+<div role="status" class="sc-status">
+<strong id="sc-status"></strong>
+<b id="sc-seed-pose"></b>
+<span id="sc-reason"></span>
+</div>
+</div>
+</div>
+<noscript><p>No tags or a single ambiguous tag? Keep waiting. A fresh, usable two-tag view sets X = 1 m, Y = 2 m, heading = 0° in this example.</p></noscript>
+<p><b>Why seed first?</b> MegaTag2 (MT2) needs our field heading to interpret a picture. Feeding it a made-up zero could make every camera agree on a wrong answer. MT1 gives us the reference. After that, the Pigeon 2 gyro tracks changes in angle. The drive below assumes a successful seed even if you tried a rejected picture here.</p>
+<details><summary>What does the startup code actually check?</summary>
+<p>During an ordinary cold start, Java retries about every 0.2 seconds while disabled. It checks the camera heartbeat, AprilTag mode, time of the picture, turning speed and field boundaries. A picture must be fresh and taken at or after the request. A timestamp in the future or more than half a second old fails our check. Average tag distance must be at most 5 m. One tag alone can give two plausible poses, so its ambiguity score must be 0.20 or less. Even a two-tag answer deserves a check against the real robot.</p>
+<p>Of the usable pictures, prefer more tags, then the shorter average distance. The winning picture <b>sets</b> the pose through <b>resetPoseEverywhere</b>. Skip old pictures and allow 0.1 seconds after a reset for MT2 to catch up. With no first seed, the wheels can still report motion, but our code holds back MT2 corrections.</p>
+<p><b>Already seeded?</b> Disabling again requests a fresh MT1 fix while keeping the trusted heading. An explicit clear or a restart is different. Check <b>Vision/Seeded</b>, <b>Vision/SeedStatus</b> and <b>Vision/SeedPose</b> in the log. A visible tag alone doesn’t prove a seed happened.</p>
+</details>
+</div>
+
+<h4>2 · Follow one update through Java</h4>
+<ol class="sc-loop">
+<li><b>Predict the next spot.</b> Each of four wheel encoders reports travel. Steering angles tell which way the wheels rolled. The Pigeon 2 reports turns. Phoenix 6 combines those changes in a fast drivetrain loop on SystemCore. Adding up motion is <strong>odometry</strong>. A slipping wheel can report travel we never made. Small errors add up to drift.</li>
+<li><b>Check each picture.</b> The Java scheduler calls <b>VisionSubsystem.periodic()</b>. It sends the drivetrain’s field heading to the Limelights. Each new MT2 result gets checked separately. Skip a duplicate, a stale picture or a view averaging over 4 m from the tags. Give each usable result its own uncertainty.</li>
+<li><b>Correct and keep driving.</b> Java calls <b>addVisionMeasurement</b> with the pose, picture time and uncertainties. The estimator compares the reading with where it thought it was <em>at picture time</em>, adjusts that estimate and carries the motion since then forward. Driving and aiming can read the updated X, Y and heading from <b>getState().Pose</b>.</li>
+</ol>
+<p>A second camera can catch a tag after the first loses sight. Each accepted frame gets a turn to correct the estimate. Two tags in one picture still give one update. A Pi running PhotonVision could supply another measured pose through the <a href="#parallel">proposed Pi path</a>. Its readings would need their own checks and uncertainty settings.</p>
+
+<div class="sc-panel" id="sc-lab">
+<h4>3 · Replay a six-metre drive after a good MT1 seed</h4>
+<p>Start at X = 1 m, Y = 2 m, facing 0°. The real robot follows the tape exactly. The graph shows how far <strong>the estimated dot</strong> wanders sideways. Above the line means left of the tape. We exaggerate slip by making the wheels report extra sideways travel. Any heading error starts with the first step.</p>
+<div id="sc-live" hidden>
+<p>Drag <b>Distance driven</b> back to 0 m, then advance one metre at a time. Watch for the two camera readings. Each has a <b>σ</b> (sigma), our estimate of uncertainty. A smaller σ closes more of the gap. Only the dot on the map jumps.</p>
+<div class="sc-grid">
+<div class="sc-plot">
+<div class="sc-key"><span>Wheels + gyro</span><span>Pose estimate</span><span>Real path</span><span>Camera reading</span></div>
+<svg id="sc-track" role="img" viewBox="0 0 490 270" aria-labelledby="sc-graph-title sc-graph-desc">
+<title id="sc-graph-title">Estimated sideways error in centimetres over six metres</title>
+<desc id="sc-graph-desc"></desc>
+<g id="sc-drawing"></g>
+</svg>
+<label for="sc-metres">Distance driven <output id="sc-dist" for="sc-metres">6 m</output></label>
+<input type="range" id="sc-metres" min="0" max="6" step="1" value="6">
+<div class="sc-reading" role="status"><b id="sc-pose"></b><span id="sc-result"></span></div>
+</div>
+<div class="sc-controls">
+<label for="sc-slip">Wheel drift <output id="sc-slip-val" for="sc-slip">10 cm/m</output></label>
+<input type="range" id="sc-slip" min="0" max="10" step="1" value="10">
+<label for="sc-yaw">Heading error <output id="sc-yaw-val" for="sc-yaw">0°</output></label>
+<input type="range" id="sc-yaw" min="-6" max="6" step="1" value="0">
+<label for="sc-a">Camera A at 3 m</label>
+<select id="sc-a"></select>
+<label for="sc-b">Camera B at 5 m</label>
+<select id="sc-b"></select>
+<label class="sc-check"><input type="checkbox" id="sc-bias"> Both cameras read 50 cm too far left</label>
+<div class="sc-buttons">
+<button type="button" id="sc-off">No MT2</button>
+<button type="button" id="sc-reset">Reset drive</button>
+</div>
+</div>
+</div>
+<div class="sc-updates" aria-live="polite">
+<div><b id="sc-a-status"></b><span id="sc-a-math"></span></div>
+<div><b id="sc-b-status"></b><span id="sc-b-math"></span></div>
+</div>
+</div>
+<p><b>Work it out with the starting settings.</b> With 10 cm of drift per metre and correct heading, the dot is 30 cm left after 3 m. A sees us on the tape. Moving the dot a third of the way toward A takes away 10 cm. That leaves 20 cm. By 5 m the dot is 40 cm left. B reports 1 cm left, so its correction takes away 15 cm. One more metre adds 10 cm. We finish <b>35 cm left</b>, compared with <b>60 cm</b> using wheels and gyro alone.</p>
+<details><summary>Where did “a third” come from?</summary>
+<p><b>Our team's rule.</b> Java assigns a standard deviation, written σ (sigma), to each of X and Y. Think of it as how much scatter we expect in that reading. Smaller σ gives the camera more influence. Start with 0.50 m plus 0.15 times the average tag distance in metres. Halve it for two or more tags. Multiply by another 0.8 for three or more. Limit the result to 0.10–3.00 m.</p>
+<p>At 2 m, one tag gives 0.80 m. A’s two tags give 0.40 m. B’s three give 0.32 m. The number of <em>tags in that picture</em> affects σ. Plugging in another camera doesn’t halve it.</p>
+<p><b>Our classroom rule.</b> For easy arithmetic we choose 20 cm for motion uncertainty. Use the <a href="https://github.com/wpilibsuite/allwpilib/blob/v2026.2.1/wpimath/src/main/java/edu/wpi/first/math/estimator/PoseEstimator.java#L74-L104">WPILib 2026 example</a> for each axis. The fraction of the gap to close is 20 ÷ (20 + camera σ in cm). For A that’s 20 ÷ 60 or ⅓. For B it’s 20 ÷ 52 or about 38%. The exact fraction inside our Phoenix drivetrain may differ.</p>
+<p><b>New estimate = old estimate + fraction × (camera reading − old estimate).</b> We apply that to X and Y. For this replay, a heading error rotates every measured step. We keep camera readings fixed to isolate that effect. On hardware a bad heading can also spoil the MT2 readings themselves.</p>
+</details>
+</div>
+<h4>Which sensor steers the heading?</h4>
+<p>An <b>inertial measurement unit (IMU)</b> includes a gyro, which senses turning, and an accelerometer, which senses acceleration. For driving, we care about <b>yaw</b> — the turn you see looking down from above. Start at 30° on the field and turn left 20°. Our new heading is 50°. The gyro supplied the change. The seed supplied the starting direction.</p>
+<div class="vc-pair">
+<article><b>Pigeon 2 · our turn sensor</b><p>Our Phoenix drivetrain uses the Pigeon on the robot’s CAN network. Java gives MT2 heading a huge uncertainty (9,999,999 radians). That leaves the gyro in charge of turns after seeding. Correcting X and Y can move the dot while its arrow still points the wrong way.</p></article>
+<article><b>SystemCore · our computer</b><p>The real unit has an IMU too. Our practice code doesn’t average the two gyros or switch automatically if one stops. The Pi 5 bench clone lacks that built-in hardware. An LL4’s own IMU can assist the camera when configured. It doesn’t replace the drivetrain gyro either.</p></article>
+</div>
+<p><b>Partner challenge.</b> Set wheel drift to zero and heading error to +6°. Choose No MT2. Predict the sideways error after 6 m. Try two nearby tag views. Does the heading change? Then return heading error to zero and give both cameras the same 50 cm mistake. Would a third camera using that same map solve it?</p>
+<details><summary>Check your prediction and choose a robot test</summary>
+<p>With only the heading error, every forward step looks a little left. After 6 m the estimate is about 63 cm left. MT2 can pull the dot closer, yet the 6° error remains. With perfect motion readings, two cameras sharing a bad map can move a correct dot off the tape. Compare with an independent floor mark before buying hardware.</p>
+<p>With a mentor, start disabled at a measured mark and check the seed and arrow. Compare <b>Drive/OdometryOnlyPose</b> with <b>Drive/Pose</b> on the same run. At a correction, find the named camera’s <b>XYStdDevM</b> and <b>ResidualM</b> under Vision. The residual is how far the new reading was from the predicted spot at picture time.</p>
+<p>For a gyro comparison, log both sensors separately on real hardware if available. Check for fresh timestamps, watch for drift while still, then compare the changes through a measured 90° left turn and back. Check sign and mounting before blaming the sensor. Keep the Pigeon configured until the team verifies support and tests a change.</p>
+</details>
+
+<details id="sc-confidence"><summary>How confident are we? Compare two 95% intervals</summary>
+<p>Separate three questions. <b>What weight did we give a picture?</b> That comes from the assigned σ. <b>How well have recent readings agreed with the robot?</b> The driver’s PoseLock display summarizes recent differences from the predicted pose. <b>How far off are we really?</b> That takes a ruler and repeated tests.</p>
+<p>For a separate experiment, imagine five independent trials per camera at a mark we measured ourselves. Record the signed sideways error in centimetres. Left is positive. A gives −4, −2, 0, +2, +4. B gives +4, +5, +6, +7, +8. Which camera would you check for a crooked mount?</p>
+<div class="sc-interval">
+<svg viewBox="0 0 348 160" role="img" aria-labelledby="sc-ci-title sc-ci-desc">
+<title id="sc-ci-title">95% confidence intervals for mean sideways error</title>
+<desc id="sc-ci-desc">Camera A averages zero, with an interval of about minus four to plus four centimetres. Camera B averages plus six, with a narrower interval from plus four to plus eight, missing zero.</desc>
+<g stroke="#c1d7e2"><path d="M52 22V111M114 22V111M238 22V111M300 22V111M52 111H331"/></g>
+<path d="M176 17V111" stroke="#243f5f" stroke-width="2" stroke-dasharray="4 3"/>
+<g fill="#112f50" font-size="15" text-anchor="middle"><text x="22" y="45" font-weight="700">A</text><text x="22" y="89" font-weight="700">B</text><text x="52" y="129">−8</text><text x="114" y="129">−4</text><text x="176" y="129">0</text><text x="238" y="129">+4</text><text x="300" y="129">+8</text><text x="174" y="151">Mean sideways error (cm)</text></g>
+<g stroke="#087065" stroke-width="4"><path d="M115 29v20m0-10h122m0-10v20"/><circle cx="176" cy="39" r="6" fill="#087065"/></g>
+<g stroke="#a24412" stroke-width="4"><path d="M238.6 73v20m0-10h60.8m0-10v20"/><circle cx="269" cy="83" r="6" fill="#a24412"/></g>
+</svg>
+<p>Each dot is an average. The bars show uncertainty about the <strong>mean error</strong>. A averages 0 cm, with an interval from about −4 to +4 cm. B averages +6 cm, from about +4 to +8 cm. B’s readings are more tightly grouped and consistently left. Check B’s mounting measurements and calibration.</p>
+</div>
+<p>If we repeated this experiment many times with independent trials and roughly bell-shaped errors, about 95% of the intervals made this way would contain the true mean error. That says nothing certain about the next picture. Five frames from one frozen view are a poor substitute for five trials.</p>
+<p><b>Check the numbers.</b> For five trials a 95% interval is the average plus or minus 2.776 × sample standard deviation ÷ √5. The samples here have standard deviations of 3.16 and 1.58 cm. That gives margins of 3.93 and 1.96 cm. These intervals come from invented trials, separate from the σ settings above.</p>
+<p><b>On the robot</b>, Driver/PoseLock/AgreementM summarizes the size of recent differences over half a second. It uses the square root of the average squared distance, with a 2 cm floor. When fixes disappear, the display allows for an estimated 2 cm of drift per metre driven since the last measured fix. Even small differences can hide shared errors. This display neither weights new pictures nor gives a 95% interval.</p>
+</details>
+<details><summary>Follow the Java and engineering references</summary>
+<p>Team snapshot <b>2027Practice · 014770a</b>. Follow Robot.java to VisionSubsystem.java, then look for trySeedFromMegaTag1, xyStdDevMeters and processMegaTag2. Constants.java holds the tuning values. TunerConstants.java identifies the Pigeon. PoseLock.java handles the driver display. The course’s stable 2026 exercises stay separate from this practice setup.</p>
+<ul>
+<li>Limelight explains <a href="https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltag-robot-localization">MegaTag1</a> and the <a href="https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltag-robot-localization-megatag2">heading input for MegaTag2</a>.</li>
+<li>Compare <a href="https://docs.wpilib.org/en/latest/docs/software/systemcore-info/systemcore-introduction.html">SystemCore hardware</a> with <a href="https://v6.docs.ctr-electronics.com/en/stable/docs/api-reference/mechanisms/swerve/swerve-overview.html#hardware-requirements">Phoenix swerve requirements</a>. Check the team’s pinned versions before changing sensors.</li>
+<li>Trace <a href="https://docs.wpilib.org/en/stable/docs/software/kinematics-and-odometry/swerve-drive-odometry.html">swerve odometry</a> and the <a href="https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/swerve/SwerveDrivetrain.html">Phoenix drivetrain estimator</a>. Try a longer drive in the <a href="pose-lab.html">pose lab</a>.</li>
+<li>NIST explains <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">confidence intervals for a mean</a> and the <a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda3672.htm">table behind 2.776</a>.</li>
+</ul>
+</details>
+</section>
+
+<figure class="vc-tool" id="aim-example">
+<div class="vc-split">
+<div>
+<h3>How much does one degree matter?</h3>
+<p>Imagine drawing a straight chalk line from the robot to a mark. Turn the line a little. Predict what happens to the sideways gap when the mark is twice as far away.</p>
+<div class="vc-live">
+<label for="distance">Distance to mark <output id="metres" for="distance">4 m</output></label>
+<input id="distance" type="range" min="1" max="6" step="1" value="4">
+<label for="angle">Heading error <output id="degrees" for="angle">1°</output></label>
+<input id="angle" type="range" min="0" max="5" step="0.5" value="1">
+</div>
+</div>
+<div class="vc-board">
+<svg viewBox="0 0 352 184" role="img" aria-labelledby="aim-title aim-desc">
+<title id="aim-title">View from above of a chalk line and a mark</title>
+<desc id="aim-desc">The straight reference line ends at a mark. A rotated line passes to one side. The vertical difference is enlarged five times.</desc>
+<defs><pattern id="aim-grid" width="43" height="22" patternUnits="userSpaceOnUse" x="52" y="6"><path d="M43 0H0V22" stroke="#d6e3ed" stroke-width="1" fill="none"/></pattern></defs>
+<rect x="10" y="7" width="332" height="166" fill="url(#aim-grid)"/>
+<g transform="translate(52 144)"><rect x="-39" y="-20" width="40" height="40" rx="7" fill="#133455"/><path d="M-32 -4H-20V-11L-7 0L-20 11V4H-32Z" fill="#9ce5db"/></g>
+<path id="chalk" d="M52 144H224" stroke="#32679a" stroke-width="3" stroke-dasharray="5 3"/>
+<path id="offset" d="M52 144L224 129" stroke="#b55112" stroke-width="3" fill="none"/>
+<g id="mark" transform="translate(224 144)"><circle r="7" stroke="#184a7b" stroke-width="3" fill="white"/><text x="0" y="23" fill="#184a7b" font-size="14" font-weight="700" text-anchor="middle">Mark</text></g>
+<path id="gap" d="M224 144V129" stroke="#b55112" stroke-width="3"/><circle id="miss" cx="224" cy="129" r="5" fill="#b55112"/>
+<text x="18" y="27" font-size="14" font-weight="700" fill="#85400d">Sideways gap ×5</text>
+</svg>
+<p class="vc-readout" id="aim-result" aria-live="polite">7.0 cm to the side</p>
+</div></div>
+<figcaption>Geometry example only. At 1° the gap grows from about 3.5 cm at 2 m to 7 cm at 4 m. The picture stretches the sideways direction fivefold so you can see it. No robot accuracy was measured.</figcaption>
+</figure>
+<h2 id="recognition">3. What do Hailo and Coral do?</h2>
+<p>It’s easy to give a sign an ID. How do you recognize something without one? We can teach a computer using example pictures. The result is called a <strong>model</strong>. A <strong>classifier</strong> picks a label for a whole picture or crop. A <strong>detector</strong> also draws a box around each thing it thinks it found.</p>
+<figure class="vc-tool" id="recognition-example">
+<div class="vc-split">
+<div class="vc-board">
+<svg viewBox="0 0 340 236" role="img" aria-labelledby="detect-title detect-desc">
+<title id="detect-title">Practice detector looking at a workbench</title>
+<desc id="detect-desc">One mug and a roll of tape. The detector drew a mug box around each. The tape is a false alarm.</desc>
+<defs>
+<linearGradient id="mug-surface"><stop stop-color="#adbcc6"/><stop offset=".35" stop-color="#f9fbfc"/><stop offset=".8" stop-color="#e6eef4"/><stop offset="1" stop-color="#9bb0be"/></linearGradient>
+<linearGradient id="bench" x2="0" y2="1"><stop stop-color="#c7d4dc"/><stop offset="1" stop-color="#8196a4"/></linearGradient>
+</defs>
+<rect width="340" height="236" fill="url(#bench)" rx="12"/>
+<path d="M0 0H340V126H0Z" fill="#324d63"/>
+<g stroke="#6b8697" stroke-width="2"><path d="M0 20H340M0 54H340M0 88H340M0 122H340" stroke-dasharray="3 13"/><path d="M4 194H336M4 220H336"/></g>
+<ellipse cx="98" cy="182" rx="71" ry="12" fill="#152f42" opacity=".42"/>
+<path d="M117 90C176 79 178 145 119 148" fill="none" stroke="#dde6eb" stroke-width="15"/>
+<path d="M39 78L45 169Q81 194 119 169L126 78Z" fill="url(#mug-surface)"/>
+<ellipse cx="82.5" cy="78" rx="43.5" ry="13" stroke="#fff" stroke-width="6" fill="#607581"/>
+<path d="M45 149Q84 171 119 149" stroke="#536c7f" fill="none" stroke-width="5"/>
+<ellipse cx="253" cy="184" rx="57" ry="10" fill="#244257" opacity=".36"/>
+<path d="M207 135V162A45 23 0 0 0 297 162V135Z" fill="#2c424e"/>
+<ellipse cx="252" cy="135" rx="45" ry="23" fill="#526c79"/>
+<ellipse cx="252" cy="135" rx="23" ry="12" fill="#172d3e" stroke="#d4d7cd" stroke-width="6"/>
+<g id="mug-box">
+<g fill="none" stroke="#98ffdc" stroke-width="3"><rect x="26" y="50" width="147" height="141" rx="4"/></g>
+<rect fill="#98ffdc" x="26" y="25" width="100" height="26" rx="3"/>
+<text x="34" y="43" font-size="15" font-weight="700" fill="#0b2843">Mug · 0.91</text></g>
+<g id="tape-box"><rect x="197" y="103" width="111" height="88" rx="4" stroke="#ffcb91" stroke-width="3" fill="none"/>
+<rect fill="#ffcb91" x="197" y="78" width="101" height="26" rx="3"/>
+<text x="205" y="96" font-size="15" font-weight="700" fill="#0b2843">Mug · 0.58</text></g>
+
+</svg>
+</div>
+<div>
+<h3>Would you trust both boxes?</h3>
+<p>There’s one mug and one roll of tape. Our pretend detector gives each guess a score. Higher means the model feels more sure. A score of 0.91 doesn’t promise 91 correct answers out of 100.</p>
+<div class="vc-live">
+<label for="cutoff">Minimum score <output id="score" for="cutoff">0.50</output></label>
+<input type="range" id="cutoff" min="0" max="100" value="50">
+<p>Try 0.70, then 0.95. Keep guesses at or above your setting.</p></div>
+<p id="box-result" class="vc-answer" aria-live="polite">Two guesses. One correct mug and one false alarm on the tape.</p>
+</div>
+</div>
+<figcaption>Made-up scores on a drawing. At 0.70 only the real mug remains. At 0.95 we miss it too. New pictures can change both scores.</figcaption>
+</figure>
+<p><strong>Training</strong> is learning from examples. Take pictures from different angles and in different light, draw boxes around mugs, and include scenes with no mug. Save some pictures for a fair test. <strong>Inference</strong> is running the trained model on a new picture. An accelerator is a chip that speeds up that work. The camera still takes the pictures. The chip runs the model, and the robot code decides whether to use its guesses.</p>
+<div class="vc-compare">
+<article><h3>LL4 with Hailo-8</h3><p>One of our three LL4s has this board inside. The LL4 can run a small model on its own. The Hailo board can run a compatible detector faster, which can give the driver a more recent view. A program could show the driver where the mug appears. Test with black-and-white pictures like the LL4 sees. Two different colors can look alike in gray.</p>
+<p><b>Tradeoff.</b> A pipeline is the job a camera runs on each picture. Plan for one active job per Limelight. When this LL4 runs the detector, count the other two LL4s for tags. Aiming at a tag and estimating pose can share the same AprilTag job.</p></article>
+<article><h3>Original LL3 with Google Coral</h3><p>Check the label on a spare Limelight 3. An original LL3 has a color camera. Our Coral USB accelerator can help it run a compatible detector. That could leave all three LL4s watching tags. The LL3 can also do tag work without Coral.</p>
+<p><b>Tradeoff.</b> We must test an older camera, a USB connection and a different model file. The stock LL3 reads rows at slightly different times. Motion can bend the image. Confirm the model on the shelf. LL3G, LL3A and LL4 do not support this Coral.</p></article>
+</div>
+<details><summary>Why does the shutter matter on a turn?</summary>
+<p>Imagine a square moving to the right across the picture. A rolling shutter reads the top rows first. By the time it gets to the bottom, the square is farther right. The tag reader now has to work with slanted sides.</p>
+<figure class="vc-shutters">
+<svg viewBox="0 0 332 156" role="img" aria-labelledby="shutter-title">
+<title id="shutter-title">A square moving to the right stays square with a global shutter. The bottom of the rolling shutter image shifts to the right.</title>
+<defs><g id="square-sign"><rect width="74" height="74" fill="#17324b"/><path fill="white" d="M10 10H27V29H10ZM41 10H64V42H41ZM10 42H40V64H10ZM50 52H64V64H50Z"/></g></defs>
+<path d="M16 28H315V116H16Z" fill="#eaf3f9"/>
+<path d="M44 15H115M205 15H276" stroke="#09655d" stroke-width="3"/><path d="M115 8L127 15L115 22ZM276 8L288 15L276 22Z" fill="#09655d"/>
+<use href="#square-sign" x="49" y="35"/>
+<use href="#square-sign" transform="translate(191 35) skewX(22)"/>
+<path d="M166 28V116" stroke="white" stroke-width="4"/>
+<g fill="#143451" font-size="14" font-weight="700" text-anchor="middle"><text x="86" y="140">Global shutter</text><text x="244" y="140">Rolling shutter</text></g>
+</svg>
+<figcaption>Exaggerated sketch. A stock LL4 and the Thriftiest Cam use a global shutter. The original, unmodified LL3 uses a rolling shutter. Test all three in the same light.</figcaption>
+</figure></details>
+<details><summary>Does an accelerator make our robot’s position more accurate?</summary><p>Faster processing can deliver a result sooner. It can’t straighten a loose bracket or fix a bad map. Limelight OS 2026.1 also supports Hailo-assisted AprilTag processing. The published speed improvement is for the 8L variant. Measure our Hailo-8 separately. A detector model built for Coral needs a different export for Hailo.</p></details>
+
+<h2 id="usb">4. Can a USB camera join the Limelights?</h2>
+<p><strong>Yes.</strong> A <b>Thriftiest Cam</b> is a small black-and-white global shutter camera. It can fit where a larger smart camera might block the view. It sends pictures over a USB cable. A separate little computer, the Raspberry Pi 5, can run <b>PhotonVision</b> to make sense of those pictures. Call that helper a <b>coprocessor</b>. The standard ThriftyCam is a different, higher-resolution USB 3 model. We’re comparing the less expensive USB 2 version.</p>
+<h3 id="parallel">Does the Pi replace the direct Ethernet connection?</h3>
+<p><strong>Each Limelight keeps its own connection.</strong> The Pi adds a second path for the USB cameras. <b>Ethernet</b> is the wired network. <b>NetworkTables</b> is software that shares named readings over that network. The robot controller normally hosts the NetworkTables server. Both the Pi and the Limelights can send it results at the same time.</p>
+<figure class="vc-net" id="vc-network-lab">
+<h3>Follow the tag readings in plan E</h3>
+<p>Two LL4s and two USB cameras look for tags. The fifth camera, the Hailo LL4, looks for objects. Predict which tag readings can still reach the estimator if the Pi stops.</p>
+<div class="vc-live">
+<label for="vc-link-case">Try a network or camera problem</label>
+<select id="vc-link-case">
+<option value="ok">All four working</option>
+<option value="usb">One USB cable loose</option>
+<option value="pi">Pi 5 loses power</option>
+<option value="stale">One USB feed freezes</option>
+<option value="clock">Pi clock too far ahead</option>
+<option value="ll">One tag LL4 unplugged</option>
+<option value="network">Shared link down</option>
+</select>
+</div>
+<div class="vc-flow">
+<div class="vc-lane">
+<svg viewBox="0 0 230 95" role="img" aria-label="A smart camera with a lens and processor in one case">
+<path d="M58 14L95 4H185L154 14Z" fill="#587794"/><path d="M154 14L185 4V66L154 81Z" fill="#355275"/>
+<rect x="58" y="14" width="96" height="67" rx="7" fill="#0f2d4c"/>
+<circle cx="106" cy="47" r="25" fill="#142433" stroke="#b7efae" stroke-width="4"/>
+<circle cx="106" cy="47" r="16" fill="#395d80"/><circle cx="106" cy="47" r="10" fill="#0b2033"/><circle cx="111" cy="41" r="4" fill="#bed9ea"/>
+<path d="M163 27L176 22M163 36L176 31M163 45L176 40" stroke="#92a7bc" stroke-width="3"/>
+</svg>
+<b>2 Limelight 4s</b><span>Each camera processes its own pictures</span>
+<div class="vc-connector">↓ Ethernet · results</div>
+<span class="vc-route-result" id="vc-ll-count">2 of 2 usable</span>
+</div>
+<div class="vc-lane">
+<svg viewBox="0 0 230 95" role="img" aria-label="Two small cameras send pictures over USB cables to one Raspberry Pi">
+<g fill="#122f49"><rect x="8" y="7" width="46" height="35" rx="6"/><rect x="8" y="54" width="46" height="35" rx="6"/></g>
+<g stroke="#86a6bb" stroke-width="4" fill="#0c192b"><circle cx="31" cy="24" r="11"/><circle cx="31" cy="71" r="11"/></g>
+<path d="M54 24H133M54 71H133" stroke="#0d7269" fill="none" stroke-width="4"/>
+<text x="94" y="53" text-anchor="middle" fill="#0a5450" font-weight="700" font-size="17">USB</text>
+<rect x="128" y="9" width="93" height="77" rx="6" fill="#117064"/><path d="M128 25H146M128 71H146" stroke="#9fb9cb" stroke-width="20"/>
+<path d="M153 17H210M153 77H188" stroke="#afdfce" stroke-dasharray="3 3" stroke-width="6"/>
+<rect x="160" y="29" width="38" height="36" rx="3" fill="#0c293b"/><text x="179" y="53" text-anchor="middle" fill="white" font-weight="700" font-size="17">Pi</text>
+</svg>
+<b>2 Thriftiest Cams</b><span>One Pi 5 runs PhotonVision for both</span>
+<div class="vc-connector">↓ Ethernet · results</div>
+<span class="vc-route-result" id="vc-pi-count">2 of 2 usable</span>
+</div>
+</div>
+<div class="vc-network"><b>NetworkTables</b> · one set of named readings per camera</div>
+<div class="vc-combine"><span>Wheel travel + gyro turns</span><span>↓ Checked poses + picture times</span></div>
+<div class="vc-estimate"><b>Robot controller</b> · one estimate of position and heading</div>
+<div class="vc-answer" role="status" aria-atomic="true"><b id="vc-link-count">4 of 4 tag cameras can contribute</b><div id="vc-link-reason">The controller checks each reading separately. It can use one without waiting for the other three.</div></div>
+<figcaption>Proposed setup. This exercise assumes all unaffected cameras have good tag readings and the wheels and gyro still work. An online camera may see no tag in a real match. Losing the Pi alone leaves both tag LL4s connected.</figcaption>
+</figure>
+<div class="vc-compare vc-routes">
+<article><h3>Direct from a Limelight</h3>
+<p>Each named Limelight sends a <b>robot pose</b> over NetworkTables. Its mount measurement is already included. Our robot code reads the pose, tag information and timing together. It also sends heading back to that camera for MegaTag2.</p>
+<p>There is no Pi in this path. With another LL4, we reuse the same reader and measure another mount. We still need a network port, power, a unique name and the right map.</p></article>
+<article><h3>Through the Pi 5</h3>
+<p>USB carries pictures to the Pi. With <b>MultiTag</b> enabled, PhotonVision can use several tags in one camera’s picture to locate that <b>camera</b> on the field. Each USB camera has its own name and results. The Pi sends them over Ethernet using NetworkTables.</p>
+<p><b>PhotonLib</b> is the matching library in the robot program. It reads those results and uses each camera’s measured mount to find the robot center. We would check each resulting robot pose just like a Limelight reading.</p></article>
+</div>
+<p><b>One easy mistake.</b> Remember the lens 30 cm ahead of the center? If the USB result locates that lens, we must account for the 30 cm once. If we shift the Limelight’s robot pose again, we introduce a 30 cm error. Neither path needs to stream live video to the controller to correct position.</p>
+<details><summary>Why keep the two paths separate?</summary>
+<p>We could write extra software that collects the Limelight results on the Pi and sends one combined answer back. Then a Pi restart could interrupt <em>all</em> camera corrections. Relaying results also adds another wait and makes it harder to trace a bad reading to its camera.</p>
+<p>Our proposed design keeps the Limelight connections direct. We would add a PhotonLib reader alongside our Limelight reader. Both would give the same drive code a camera name, the robot’s position on the same map, the time of the picture and an estimate of uncertainty. Each camera supplies evidence for one shared pose. Never count both a relayed answer and the original readings that went into it.</p>
+</details>
+<p><b>Pictures per second</b> tell us how often we might get a new look. <b>Latency</b> is how long a picture takes to reach us as a result. Imagine riding a scooter at 2 m per second. In 0.1 seconds you’ve gone 20 cm. That’s why we compare each reading with where we were <em>when the picture was taken</em>.</p>
+<p>Both systems need the same map and clock reference. Each lens and mount needs its own measurements. We would check each new reading once. Two cameras can make the same mistake about a misplaced sign, so simply averaging every answer can be misleading.</p>
+<details id="vc-time-lab"><summary>Try a late picture · Can a good reading pull us backward?</summary>
+<p>Imagine driving straight along a tape measure at 2 metres per second. When the picture was taken, the wheels put the robot at <b>2.00 m</b>. The camera said <b>2.10 m</b>. For easy math, take half of that 10 cm difference. The correction is <b>5 cm forward</b>.</p>
+<div class="vc-split">
+<div>
+<div class="vc-live">
+<label for="vc-delay">Picture delay <output for="vc-delay" id="vc-delay-ms">100 ms</output></label>
+<input id="vc-delay" type="range" min="0" max="200" value="100" step="10">
+</div>
+<p>100 milliseconds (ms) is a tenth of a second. Try 0, 50 and 100 ms. Watch the orange marker. When does it fall behind the wheel estimate?</p>
+<div class="vc-answer" id="vc-delay-answer" role="status">The robot moved 20 cm. Compare at picture time and we get 2.25 m now. Treat the picture as current and we get 2.15 m, 10 cm behind the time-corrected answer.</div>
+</div>
+<div class="vc-board">
+<svg viewBox="0 0 340 226" role="img" aria-labelledby="vc-time-title vc-time-desc">
+<title id="vc-time-title">Three position estimates on the same tape measure</title>
+<desc id="vc-time-desc">The wheel estimate is 2.20 m, the time-corrected estimate is 2.25 m and ignoring the delay gives 2.15 m.</desc>
+<g stroke="#c7d6e2"><path d="M25 31V201M83 31V201M141 31V201M199 31V201M257 31V201M315 31V201"/></g>
+<path d="M25 44H315M25 105H315M25 166H315M25 197H315" stroke="#809bb1" stroke-width="2"/>
+<g font-size="15" font-weight="700">
+<g fill="#193e61"><text x="14" y="23">Wheels alone</text><text x="326" y="23" text-anchor="end" id="vc-wheel-label">2.20 m</text><circle id="vc-wheel-dot" cx="141" cy="44" r="8"/></g>
+<g fill="#086354"><text x="14" y="84">Use picture time</text><text x="326" y="84" text-anchor="end" id="vc-timed-label">2.25 m</text><circle id="vc-timed-dot" cx="170" cy="105" r="8"/></g>
+<g fill="#a3450b"><text x="14" y="145">Ignore the delay</text><text x="326" y="145" text-anchor="end" id="vc-naive-label">2.15 m</text><circle id="vc-naive-dot" cx="112" cy="166" r="8"/></g>
+</g>
+<g text-anchor="middle" font-size="14" fill="#193e61"><text x="25" y="218">2.0 m</text><text x="83" y="218">2.1</text><text x="141" y="218">2.2</text><text x="199" y="218">2.3</text><text x="257" y="218">2.4</text><text x="315" y="218">2.5 m</text></g>
+</svg>
+</div>
+</div>
+<p><b>Check your answer.</b> At 50 ms, the wheels and the orange marker are even at 2.10 m. Beyond 50 ms, the orange marker falls behind the wheels.</p>
+<p><b>At 100 ms</b>, add the 5 cm correction to the old estimate, then include 20 cm of travel. That gives 2.05 + 0.20 = 2.25 m. If we compare the old picture with the current wheel estimate of 2.20 m, halfway toward 2.10 m is 2.15 m. That moves our estimate backward!</p>
+<p>This straight-line example uses an invented halfway rule. Our drivetrain uses the measurement’s time and uncertainty. We must measure each system’s delay on the robot. Either path can be late.</p>
+</details>
+
+<h3 id="pi-tradeoffs">Is the extra work worth two more views?</h3>
+<p>Compare <b>B</b> with <b>E</b>. Both keep the Hailo LL4 on objects and two LL4s on tags. E adds two more tag views but also a computer and a second set of software. If we have two working LL3s, <b>G</b> is another way to try four tag views with the same kind of software.</p>
+<p>We’d start with B for this test. Pick E if the extra views consistently shorten gaps or improve measured aim enough to justify the upkeep. Before a match, someone must be able to restore the Pi’s memory card, match the PhotonVision and PhotonLib versions and check both camera streams. Who could do that if your usual programmer is away?</p>
+<div class="vc-path">
+<div><b>Two cameras share one Pi</b><p>Power, cooling, USB traffic or processing load can affect both. Run both cameras together through repeated turns. Watch for older pictures, heat, restarts and gaps. Check again with driver video on.</p></div>
+<div><b>Two setups can disagree</b><p>A swapped USB cable can match the wrong mount. Label both ports, reboot and cover one lens at a time. Verify each camera name, lens calibration and map. Confirm that both systems agree on a measured spot facing two ways.</p></div>
+<div><b>Two clocks can disagree</b><p>The Pi and controller must agree on when each picture was taken. A connected camera can repeat an old answer. Log the age and identity of each frame, watch for jumps after a restart and skip stale or duplicate readings.</p></div>
+</div>
+<details><summary>How would we try the Pi without risking our working setup?</summary>
+<ol>
+<li><b>Start with B.</b> Use the same marked route, speeds, lighting and starting heading for each run. Measure position and aim at known marks. Record the longest time between accepted corrections.</li>
+<li><b>Listen first.</b> Once the Pi is free from beta testing, keep the two LL4s correcting pose. Run PhotonVision alongside them and log its answers without letting them change the estimate. Try one USB camera, then two. The Pi and each Limelight need their own network addresses. Give each USB camera a unique name and a labeled port on the Pi.</li>
+<li><b>Check a failure with a mentor.</b> With the robot stationary and disabled, stop PhotonVision. The two LL4s should keep reporting. Restore the Pi and verify new pictures, correct camera identities and sensible timestamps before accepting any of its readings.</li>
+<li><b>Compare.</b> Only after those checks, try the extra corrections in supervised practice. Check another mark you didn’t tune on. Agree in advance how much shorter the gaps must get and how much position or aim error is acceptable. Keep a switch in robot code that lets us ignore Pi readings without losing the LL4s.</li>
+</ol>
+<p>Would you keep the Pi if it filled one blind spot but doubled the longest delay? Name a measurement that could change your vote. Bring it to <a href="#decision">your recommendation</a>.</p>
+</details>
+<details><summary>Could we put a Thriftiest Cam on every corner?</summary>
+<p>Four are possible. A view that spans 82° horizontally, like a stock LL4, leaves about 8° between distant views aimed 90° apart on level ground. Check the actual horizontal view of each lens. A wider view can catch another sign, but at the same resolution each distant sign gets fewer pixels.</p>
+<p>PhotonVision lists two 1280 × 800 AprilTag streams at 30 frames per second for one Pi 5. Teams 4451 and 4864 tried two of these cameras per <em>Orange</em> Pi 5. They measured 30–45 frames per second and 20–30 milliseconds of delay. We still need to measure our <em>Raspberry</em> Pi 5.</p>
+<p>Four full-resolution USB views would call for budgeting a second helper. The cameras share USB capacity and computing time. With two LL4s already watching tags, adding two USB cameras gives us four views to try. A single failed Pi would take both USB views with it.</p>
+</details>
+<h2 id="plans">5. Give each camera a job</h2>
+<p>We own three LL4s, one with Hailo-8. Our practice code currently lists two LL4s. Inventory and installed cameras can differ. We also have older cameras and a Coral to check. Pick two plans to compare. The dollar amounts cover new cameras and an example memory card at December 2026 prices. Allow extra for power, brackets, network ports, cables and shipping. Even a $0 plan costs team time.</p>
+<div class="vc-plans">
+<article><h3>A · Keep three on tags</h3><b>$0 · 3 tag views</b><p>All three LL4s track signs. Fewest new parts if our only jobs are pose and aim. No continuous object detector.</p></article>
+<article><h3>B · Change one job</h3><b>$0 · 2 tag views</b><p>The Hailo LL4 finds objects. The two other LL4s keep tracking tags. Will we miss a useful direction?</p></article>
+<article><h3>C · Try the Coral</h3><b>$0 · 3 tag views</b><p>Keep plan A and ask an original LL3 with Coral to find objects. Verify compatibility and test moving objects in poor light.</p></article>
+<article><h3>D · Use a spare for tags</h3><b>$0 · 3 tag views</b><p>Use Hailo for objects. Add a working LL3 as a third tag camera. Check if its view stays useful while the robot turns.</p></article>
+<article><h3>E · Reuse the Pi 5</h3><b>About $125 · 4 tag views</b><p>Use Hailo for objects. Two standard LL4s and two Thriftiest Cams watch tags. Gain a fourth direction and maintain two kinds of software.</p></article>
+<article><h3>F · Add a fourth LL4</h3><b>About $449 · 3 tag views</b><p>Use Hailo for objects. Three other LL4s watch tags. Each processes its own pictures. Check the price and availability before proposing a purchase.</p></article>
+<article><h3>G · Try two spare LL3s</h3><b>$0 · 4 tag views if both work</b><p>Can we find two working spares? Try them on the rear corners instead of the USB pair. Keep Hailo on objects. Compare extra wiring and turning performance against E.</p></article>
+</div>
+<figure id="layout-lab" class="vc-tool">
+<div class="vc-split">
+<div>
+<h3>What survives a failure?</h3>
+<p>Try plan E. Predict how many tag views are left if the Pi stops, then try it with plan C. Count only cameras assigned to tags.</p>
+<p><a href="#coverage">Try this plan in the overhead view ↓</a></p>
+<div class="vc-live">
+<label for="layout">Camera plan</label>
+<select id="layout" aria-describedby="layout-inventory">
+<option value="A">A · 3 cameras · 3 LL4s · Tags only</option>
+<option value="B">B · 3 cameras · 3 LL4s · Hailo</option>
+<option value="C">C · 4 cameras · 3 LL4s + 1 LL3 · Coral</option>
+<option value="D">D · 4 cameras · 3 LL4s + 1 LL3 · Hailo</option>
+<option value="E" selected>E · 5 cameras · 3 LL4s + 2 USB cams</option>
+<option value="F">F · 4 cameras · 4 LL4s · Hailo</option>
+<option value="G">G · 5 cameras · 3 LL4s + 2 LL3s</option>
+</select>
+<div class="vc-inventory" id="layout-inventory"><strong></strong> <span></span></div>
+<label for="fault">Test a failure</label>
+<select id="fault">
+<option value="none">All devices working</option>
+<option value="pi">Pi 5 stops</option>
+<option value="front">Front-left LL4 stops</option>
+<option value="hailo">LL4 with Hailo stops</option>
+<option value="spare">First spare LL3 stops</option>
+</select>
+</div>
+<div class="vc-answer" aria-live="polite" aria-atomic="true"><b id="available">4 tag views · 1 detector</b><div id="reason">Two LL4s and two USB cameras watch tags. The Hailo LL4 looks for objects.</div></div>
+</div>
+<div class="vc-layout">
+<svg viewBox="0 0 350 340" role="img" aria-labelledby="robot-title robot-desc">
+<title id="robot-title">Example camera locations looking down on a robot</title>
+<desc id="robot-desc">Two LL4 tag cameras near the front, two USB cameras near the rear, and the Hailo camera facing forward for objects.</desc>
+<defs><pattern id="robot-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#204159" stroke-width="1"/></pattern></defs>
+<rect width="350" height="340" rx="12" fill="#0b2439"/><rect width="350" height="340" rx="12" fill="url(#robot-grid)"/>
+<rect x="67" y="91" width="216" height="163" rx="14" fill="#1f415a" stroke="#a6bfd1" stroke-width="5"/>
+<path d="M80 103L270 242M270 103L80 242" stroke="#386078" stroke-width="8"/>
+<path d="M55 119V156M295 119V156M55 192V229M295 192V229" stroke="#90a7b6" stroke-width="10" stroke-linecap="round"/>
+<g font-size="14" fill="#e0f1fa" text-anchor="middle" font-weight="700"><text x="175" y="23">FRONT</text><text x="175" y="323">REAR</text></g>
+<g font-weight="700" text-anchor="middle" font-size="15">
+<g id="left-cam" class="vc-tag"><path d="M76 94L9 71L51 28Z"/><rect x="40" y="76" width="72" height="31" rx="6"/><text x="76" y="97">LL4</text></g>
+<g id="right-cam" class="vc-tag"><path d="M274 94L341 71L299 28Z"/><rect x="238" y="76" width="72" height="31" rx="6"/><text x="274" y="97">LL4</text></g>
+<g id="object-cam" class="vc-object"><path d="M175 102L130 36H220Z"/><rect x="124" y="85" width="102" height="31" rx="6"/><text x="175" y="106">LL4 · Hailo</text></g>
+<g id="usb-left" class="vc-tag"><path d="M76 253L7 276L52 315Z"/><rect x="40" y="238" width="72" height="31" rx="6"/><text x="76" y="259">USB</text></g>
+<g id="usb-right" class="vc-tag"><path d="M274 253L343 276L298 315Z"/><rect x="238" y="238" width="72" height="31" rx="6"/><text x="274" y="259">USB</text></g>
+<g id="rear-cam" class="vc-tag" visibility="hidden"><path d="M175 250L128 301H222Z"/><rect x="124" y="235" width="102" height="31" rx="6"/><text x="175" y="256">LL3</text></g>
+</g>
+<rect x="107" y="145" width="136" height="56" rx="7" fill="#0b2439"/>
+<g text-anchor="middle" fill="#f6fbff"><text x="175" y="168" font-weight="700" font-size="17" id="plan-name">Plan E</text><text id="plan-amount" x="175" y="189" font-size="14">$124.93</text></g>
+</svg>
+<div class="vc-key"><span>Teal · Tags</span><span>Orange · Objects</span><span>× Offline</span></div>
+</div></div>
+<figcaption>Illustrative positions. Shaded fans suggest directions only. Four corners can still leave gaps. A camera can be working and see zero tags. If the Pi fails in E, two tag cameras remain. C uses no Pi, so it keeps three.</figcaption>
+</figure>
+<details><summary>Why does plan E cost about $125?</summary>
+<p>Two $49.99 cameras cost $99.98. Add a $24.95 high-endurance microSD memory card and we get $124.93. Reuse the team’s 4 GB Pi 5, case and cooler <b>after</b> beta testing, once another controller runs the robot. Our Pi is currently standing in for SystemCore, the robot’s main computer. We can’t count it twice.</p>
+<p>A mentor can put PhotonVision on a <b>third</b> card and leave both SystemCore cards untouched. Label the USB cables and sockets. PhotonVision can match settings by port. After a restart, cover one lens at a time and check which view goes dark.</p>
+</details>
+
+<section id="coverage" aria-labelledby="coverage-title">
+<h3 id="coverage-title">Where are the blind spots?</h3>
+<p>Look straight down at the robot. Each fan starts at a lens. Its width is the camera’s <strong>field of view</strong>. Where fans cross, two or more cameras can see the same spot. The striped gaps are <strong>blind spots</strong> for the job you chose.</p>
+<p>Imagine walking in a circle 1 metre from the robot’s center. One lap is <strong>360°</strong>. The lab checks one point per degree. How much of the circle can one camera see? Where do two or more cameras see the same point?</p>
+<noscript><p>To try this on paper, draw the robot and give a partner two paper fans, each about a quarter of a circle. Point them forward from different corners. Turn them toward each other. Where do they overlap? What did you lose on the sides? Turn on JavaScript to move all seven plans on screen.</p></noscript>
+<div id="coverage-lab" hidden>
+<div class="cv-toolbar">
+<label>Camera plan<select id="cv-plan" aria-describedby="cv-inventory"></select></label>
+<label>Test a failure<select id="cv-fault"></select></label>
+<label>Show fields of view<select id="cv-job">
+<option value="both" selected>Both jobs</option><option value="tag">Tags only</option><option value="object">Objects only</option>
+</select></label>
+</div>
+<div class="vc-inventory" id="cv-inventory" aria-live="polite" aria-atomic="true"><strong></strong> <span></span></div>
+<p id="cv-hint"><strong>Drag a number</strong> to move a camera. <strong>Drag the white handle</strong> to turn it. You can also use the sliders.</p>
+<div class="cv-lab-grid">
+<div class="cv-map">
+<svg id="cv-field" viewBox="-280 -280 560 560" role="img" aria-labelledby="cv-title cv-desc">
+<title id="cv-title">Camera views from above. The front of the robot points up.</title>
+<desc id="cv-desc">The controls beside the drawing can move and turn every camera.</desc>
+<defs>
+<pattern id="cv-stripes" width="13" height="13" patternUnits="userSpaceOnUse">
+<rect width="13" height="13" fill="#281e36"/>
+<path d="M-1 1L1 -1M0 13L13 0M12 14L14 12" stroke="#60354c" stroke-width="2.2"/></pattern>
+<pattern id="cv-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+<rect width="11" height="11" fill="#edc454"/><circle cx="5.5" cy="5.5" r="1.8" fill="#8f620d"/></pattern>
+<pattern id="cv-grid" width="55" height="55" patternUnits="userSpaceOnUse">
+<path d="M0 55V0H55" fill="none" stroke="white" stroke-opacity=".18" stroke-width="1.4"/></pattern>
+<g id="cv-module"><rect x="-13" y="-20" width="26" height="40" rx="7" fill="#061626" stroke="#93aebc" stroke-width="2"/>
+<path d="M-10 -10H10 M-10 -3H10 M-10 4H10 M-10 11H10" fill="none" stroke="#43617a" stroke-width="3"/></g>
+</defs>
+<rect x="-280" y="-280" width="560" height="560" fill="url(#cv-stripes)"/>
+<g id="cv-fans"></g>
+<rect x="-280" y="-280" width="560" height="560" fill="url(#cv-grid)"/>
+<g id="cv-rays"></g>
+<circle r="220" fill="none" stroke="#0a1929" stroke-width="14"/>
+<g id="cv-ring" fill="none" stroke-width="9"></g>
+<path d="M-7 -235H7L0 -227Z" fill="white" stroke="#132e46" stroke-width="1.5"/>
+<g fill="white" font-size="16" font-weight="750" text-anchor="middle" letter-spacing="1.6">
+<rect x="-57" y="-271" width="114" height="31" fill="#0b2135" rx="15"/><text y="-250">↑ FRONT</text>
+<rect x="-47" y="239" width="94" height="30" fill="#0b2135" rx="15"/><text y="260">REAR</text>
+</g>
+<g id="cv-deck">
+<rect x="-88" y="-88" width="176" height="176" rx="13" fill="#172f49" stroke="#dbeafa" stroke-width="5"/>
+<path d="M-72 -72H72V72H-72Z M-69 -69L69 69 M-69 69L69 -69" fill="none" stroke="#385975" stroke-width="9"/>
+<use href="#cv-module" x="-78" y="-46"/><use href="#cv-module" x="78" y="-46"/>
+<use href="#cv-module" x="-78" y="46"/><use href="#cv-module" x="78" y="46"/>
+<path d="M0 -31L20 -4H8V8H-8V-4H-20Z" fill="#bdd4e7"/>
+<text text-anchor="middle" y="33" font-size="19" fill="#ccdeef" font-weight="800" letter-spacing="2">5675</text>
+</g>
+<g id="cv-markers"></g>
+<g id="cv-turn">
+<circle r="26" fill="transparent"/><circle r="18" fill="#fff" stroke="#10273d" stroke-width="3"/>
+<path d="M-8 4A9 9 0 1 1 8 4M-13 1L-8 6L-3 1M3 1L8 6L13 1" stroke="#103750" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7"/>
+</g>
+</svg>
+<div class="cv-legend"><span><i class="cv-tag-key"></i>Tags</span><span><i class="cv-object-key"></i>Objects</span><span><i class="cv-double-key"></i>Overlap</span><span><i class="cv-none-key"></i>Blind</span></div>
+<div class="cv-readings">
+<h4 id="cv-count-title">On the 1 m ring</h4>
+<div class="cv-counts" aria-live="polite" aria-atomic="true">
+<div><b id="cv-none"></b>Blind</div><div><b id="cv-one"></b>One view</div><div><b id="cv-many"></b>Overlap</div>
+</div>
+<p>Coverage is measured in degrees around the robot. Each degree counts once, for a total of 360°.</p>
+<p id="cv-front" role="status"></p>
+<p id="cv-gap"></p>
+<p id="cv-notice" role="status"></p>
+</div>
+</div>
+<div class="cv-controls">
+<label for="cv-pick">Edit a camera</label>
+<select id="cv-pick"></select>
+<p id="cv-status" role="status"></p>
+<label for="cv-yaw">Point the lens <output id="cv-aim" for="cv-yaw"></output></label>
+<input type="range" min="-180" max="180" step="1" dir="rtl" id="cv-yaw" aria-describedby="cv-axis">
+<div class="cv-scale" id="cv-axis"><span>+180° rear</span><span>0° front</span><span>−180° rear</span></div>
+<label for="cv-x">Side to side <output id="cv-side" for="cv-x"></output></label>
+<input type="range" min="-35" max="35" step="1" id="cv-x">
+<label for="cv-y">Rear to front <output id="cv-depth" for="cv-y"></output></label>
+<input type="range" min="-35" max="35" step="1" id="cv-y">
+<label for="cv-fov">View width <output id="cv-angle" for="cv-fov"></output></label>
+<input type="range" min="20" max="140" step="0.5" id="cv-fov">
+<p id="cv-stock"></p>
+<div class="cv-actions"><button type="button" id="cv-reset-one">Reset camera</button><button type="button" id="cv-reset">Reset plan</button></div>
+<p class="cv-note">The front and rear labels stay fixed. Left turns are positive and right turns are negative. Both ends of the turn slider point backward.</p>
+</div>
+</div>
+<div class="cv-comparison"><button type="button" id="cv-pin">Keep for comparison</button><span id="cv-saved" role="status">Keep one result here, then change a camera or switch plans.</span></div>
+<p class="cv-help">The plan and failure match the diagram above. That diagram keeps the starting positions. Each plan starts with <b>Both jobs</b> and remembers its filter and your edits while the page stays open. <b>Reset plan</b> restores the starting mounts, lenses, working devices and <b>Both jobs</b>.</p>
+</div>
+<details><summary>What do the degrees of coverage mean?</summary>
+<p>Imagine a friend carrying a sign around the ring. At each 1° step, count the working cameras in the selected view that can see the center of the sign. <b>Blind</b> means zero, <b>One view</b> means exactly one and <b>Overlap</b> means two or more. For example, 90° of overlap means a quarter of the circle has at least two views. The readings are estimates. A narrow gap could fall between steps.</p>
+<p><b>Both jobs</b> shows every working camera. Yellow can mean a tag camera and an object detector share a view. Choose <b>Tags only</b> to check AprilTag coverage or <b>Objects only</b> to isolate the detector. The ring measures angles from the robot’s center. The view width slider measures the angle at the lens.</p>
+<p>Our example robot is 80 cm square. Positions are measured from its center. Turning left is positive, turning right is negative, and either 180° points back. The camera’s horizontal view starts at <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-4">82° for an LL4</a>, <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3">62.5° for an original LL3</a> and <a href="https://docs.thethriftybot.com/electrical/thriftiest-cam/latest/lens-info">82° for a Thriftiest Cam</a>. The USB lens listing says 95°. The manufacturer gives 82° ±5% for the horizontal view. Measure your own lens before building.</p>
+<p>We assume level cameras mounted high enough to see over the robot. The picture ends at the edge of the drawing. A real camera may miss a sign because of its height, distance, angle, size, lighting, motion or something in the way. Check that the mounts actually fit. A count on this ring can’t predict accuracy or the time we saw tags in a match.</p>
+</details>
+<details><summary>Partner challenge · Can you cover the front without losing the sides?</summary>
+<p>Choose E, click <b>Reset plan</b> and change <b>Show fields of view</b> to <b>Tags only</b>. Turn the two front tag cameras outward. Try 30° left for 1 and 30° right for 2. Choose <b>Keep for comparison</b>. Predict what will change when you point both straight forward at 0°. Try it. Which layout gives a sign directly ahead two views? What changes at the sides?</p>
+<p>Now stop the Pi. Find a gap you could shrink by moving just one working camera. Switch to G and select <b>Tags only</b> there too. Compare the same Pi failure. Tell your partner which view you would protect first and how you would check it on the robot.</p>
+<details><summary>Check your prediction</summary><p>Pointing both front cameras straight ahead lets both see the front point on this ring. Turning them outward can trade that overlap for more side coverage. With the Pi stopped, E loses both rear views. G’s two spare LL3s work independently of the Pi.</p></details>
+</details>
+</section>
+
+<h2 id="evidence">6. What did our cameras actually see?</h2>
+<p>Our team recorded six runs at Battle Creek in March 2026. A <b>log</b> is a timeline of readings. The labels below are the old camera names. “Hailo” identifies the camera that held the chip. It does not tell us whether the chip was helping.</p>
+<figure class="vc-evidence">
+<h3>Time with at least one reported tag</h3>
+<p>732.2 seconds recorded while the robot was enabled, meaning it was allowed to move. Each bar uses those same seconds.</p>
+<div class="vc-bar"><span>All three views</span><span aria-hidden="true"><i style="width:72.1%"></i></span><strong>72.1%</strong></div>
+<div class="vc-bar"><span>Leave out Hailo</span><span aria-hidden="true"><i style="width:63.7%"></i></span><strong>63.7%</strong></div>
+<div class="vc-bar"><span>Leave out Climber</span><span aria-hidden="true"><i style="width:60.5%"></i></span><strong>60.5%</strong></div>
+<div class="vc-bar"><span>Leave out Shooter</span><span aria-hidden="true"><i style="width:51.6%"></i></span><strong>51.6%</strong></div>
+<figcaption>Team 5675 · MIBAT runs E3, E8, E11, E13, E14 and E15. E14 has just 17.9 seconds recorded here. A camera may have shifted in E15. These were different mounts from today’s. No USB camera took part.</figcaption>
+</figure>
+<p>With all three views, at least one camera reported a tag for 528.16 seconds. Ignoring Hailo’s view leaves 466.27 seconds. <b>How much time did that one direction add?</b></p>
+<details><summary>Check the subtraction and what it means</summary><p>528.16 − 466.27 = <b>61.89 seconds</b> spread across the recordings. We counted each moment just once, even when several cameras saw tags. We asked “Did any camera see a tag right now?” Removing a view from the log cannot tell us how the robot would have driven with different hardware.</p></details>
+<aside class="vc-question"><img src="assets/companions/experimenter.webp" width="480" height="400" loading="lazy" alt="">
+<div><b>Pause and predict</b><h3>“We saw a tag 72% of the time. Are we 72% accurate?”</h3><details><summary>Check your explanation</summary><p>No. <b>Seen</b> means a camera reported a tag. <b>Used</b> means the robot accepted a correction. <b>Accurate</b> means the answer came close to a position or angle we measured independently. We only counted sightings here.</p></details></div></aside>
+<h3>One long gap can matter</h3>
+<p>During E11’s autonomous period, when code drove the robot, the longest gap without a reported tag was about <b>0.35 seconds</b>. Leave out the old Shooter view and it becomes <b>12.47 seconds</b>. A weekend average can hide a problem on one important turn. Which direction would you check before removing a camera?</p>
+<h2 id="decision">7. Make your case to the team</h2>
+<p>Choose a job before you vote. If the robot already aims well, what evidence would justify an extra system? If it loses sight of the signs, could turning a mount help first?</p>
+<div class="vc-compare">
+<article><h3>Test pose and aim</h3><p>With a mentor, mark a known spot and heading using a tape measure and a straight edge. Compare a baseline and one change. Repeat the same turns three times at the same speed and light level.</p><p>At each stop, measure position error and how far the robot points to one side of a mark. In the log, find the longest wait between <b>accepted</b> corrections. Check another spot you didn’t use when adjusting the cameras.</p></article>
+<article><h3>Test recognition</h3><p>Use ten new scenes with a mug and ten without one. Include tape, shadows and partial views. Show both detectors the same scenes from the same angle. Count missed mugs and false alarms separately.</p><p>Then try a moving mug. How old is the box by the time the driver sees it? Check whether either choice leaves enough tag coverage.</p></article>
+</div>
+<details><summary>Practice judging a result before you vote</summary>
+<p><b>Invented classroom trial.</b> Your group agreed to require at most one missed mug and at most one false alarm. Detector X missed zero mugs but reported tape three times. Detector Y missed one mug and gave one false alarm. Which meets both limits? Would you trust it on a moving robot yet?</p>
+<details><summary>See one answer</summary><p>Y passes both limits in this small trial. X fails the false alarm limit. Neither result tells us how long the boxes take to arrive while moving. Check that before trusting either one. These scores belong to no real product.</p></details></details>
+<section class="vc-sheet" aria-labelledby="vote-title">
+<span class="vc-kicker">WiredCats 5675 · Camera decision</span>
+<h3 id="vote-title">My recommendation</h3>
+<p>Write your own answer first. Trade sheets with a partner. What evidence would change each vote?</p>
+<div class="vc-pair">
+<label>What job matters most?<textarea rows="2" id="job"></textarea></label>
+<label>Which two plans did you compare?<textarea rows="2" id="alternatives"></textarea></label>
+</div>
+<label>My choice, the job of each camera and the added cost<textarea rows="3" id="choice"></textarea></label>
+<label>One number that supports my choice and what it can’t prove<textarea rows="3" id="proof"></textarea></label>
+<label>What might fail? What would still work?<textarea rows="2" id="risk"></textarea></label>
+<label>My fair test, a passing limit and a result that would change my vote<textarea rows="3" id="test"></textarea></label>
+<div class="vc-actions vc-live"><button type="button" id="print-vote">Print my sheet or save as PDF</button><span>Answers stay on this page. Print or copy them before leaving. Nothing is submitted.</span></div>
+<noscript><p>Use your browser’s Print command for a paper copy. Write your answers on paper before leaving.</p></noscript>
+</section>
+<details><summary>Compare your reasoning with two different votes</summary>
+<p><b>One student chooses A.</b> “We need reliable positioning and haven’t shown a need for a detector. The old Hailo view added about 62 seconds of sightings. I’d keep three on tags at $0. If we measure gaps over one second between accepted fixes on our repeated turn, I’d try moving a mount and then test D.”</p>
+<p><b>Another chooses a trial of E.</b> “We need an object detector and four viewing directions. I’d test two USB cameras for about $125 once the Pi is free. Losing the Pi leaves two tag views. I’d stay with B if the extra cameras don’t shorten the worst gap or if measured aim gets worse.”</p>
+<p>Both are arguments you can challenge. The one-second limit is an example the first student chose. Agree on your own test before seeing results.</p>
+</details>
+<details class="for-mentors" id="mentor"><summary>Mentor notes and evidence</summary>
+<p>For the optional fusion discussion, ask one partner to trace a USB picture and the other to trace a Limelight result. Predict a Pi outage, then try a shared network failure. Use the <a href="#vc-time-lab">late picture</a> to distinguish capture time from arrival time.</p>
+<details><summary>Mentor check · What is in our code and what would we add?</summary>
+<p>In the 2027Practice snapshot 014770a, LimelightNT reads each named camera’s blue-frame pose, latency and tag data. VisionSubsystem checks frame identity, age, resets, turn rate, distance and field bounds. It passes accepted position measurements with timestamps and uncertainty to the Phoenix swerve estimator. The gyro carries heading after the starting fix. The two configured LL4s are a practice setup. Plan E and its failure exercise are proposals.</p>
+<!-- SYSTEMCORE-2027: Recheck the pinned PhotonVision and PhotonLib pair, camera transforms, field origin, timestamp units and drivetrain clock before enabling either new input. -->
+<p>For the proposed MultiTag path, use PhotonLib’s reader and mount transform for each uniquely named USB camera. Start by skipping frames without a valid MultiTag solution. Keep each result’s tag list, pose and capture time together. Check time synchronization and express capture time in the drivetrain’s clock once. Subtracting latency again makes a valid picture look old. Compare each result with pose history at picture time. Test out-of-order arrivals and avoid applying the same frame twice.</p>
+<p>Use one blue-origin field map on both alliances. Our CameraConfig notes warn that published Limelight side and pitch signs differ between documents. Check the installed Limelight’s 3D view first. The PhotonLib robot-to-camera transform uses positive left and Java rotation angles in radians. Measure each mount and verify the result at known poses before tuning how much to trust a camera.</p>
+</details>
+<p>For a five-minute extension, have one partner move a numbered camera in the <a href="#coverage">overhead view</a> while the other predicts what will change on the ring. Switch roles. Ask for one real measurement they would make before drilling a mount.</p>
+<p>Allow five minutes for the three jobs, ten for the examples and ten for individual votes and a partner challenge. Ask each student to point to the computer doing the work. Credit any plan with correct roles, a realistic cost, a limitation, an independent check and a stated reason to change course. No hardware is required.</p>
+<p><b>Before any supervised bench work</b>, identify the camera variants, approved power and mounting. Confirm the installed Limelight software, a compatible model, the maps and each lens and mount. Have a mentor verify power under load, including the Pi’s shared USB limit. Keep a separate network identity for the repurposed Pi. Never overwrite the beta cards.</p>
+<!-- SYSTEMCORE-2027: Verify the pinned controller, vision library, field origin and time base together before combining camera readings. -->
+<p>Keep the stable student course separate from controller testing. For the SystemCore project, pin compatible PhotonVision and PhotonLib versions in a separate trial. Verify units, capture clocks and field coordinates. Record both sources without applying new corrections first. Check for dropped frames, stale data, restarts and recovery over several minutes. Keep existing independent position checks. A dashboard confidence reading is not ground truth.</p>
+<p><b>Evidence method.</b> We used the network records of detected tags and each camera’s heartbeat in the six 2026 FRC logs. We counted elapsed time with at least one sighting, excluding missing recording time. Each new enabled period starts a new gap measurement. This analysis uses the same recorded moments for all four combinations.</p>
+</details>
+<details id="sources"><summary>Where to check the facts and prices</summary>
+<p>Hardware and software references checked December 16, 2026. Prices are examples. Different camera versions and settings can change results.</p>
+<ul>
+<li>Trace the two paths in <a href="https://docs.wpilib.org/en/stable/docs/software/networktables/networktables-intro.html">WPILib’s NetworkTables introduction</a>, <a href="https://docs.limelightvision.io/docs/docs-limelight/apis/complete-networktables-api">Limelight’s reading list</a> and <a href="https://docs.photonvision.org/en/v2026.3.2/docs/additional-resources/nt-api.html">PhotonVision’s NetworkTables guide</a>.</li>
+<li>See <a href="https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-pose-estimators.html">WPILib on pose fusion and uncertainty</a>, <a href="https://api.ctr-electronics.com/phoenix6/stable/java/com/ctre/phoenix6/swerve/SwerveDrivetrain.html">CTRE’s swerve estimator</a> and PhotonVision 2026.3.2 on <a href="https://docs.photonvision.org/en/v2026.3.2/docs/apriltag-pipelines/multitag.html">MultiTag</a>, <a href="https://docs.photonvision.org/en/v2026.3.2/docs/programming/photonlib/robot-pose-estimator.html">robot pose</a>, <a href="https://docs.photonvision.org/en/v2026.3.2/docs/apriltag-pipelines/coordinate-systems.html">coordinate axes</a> and <a href="https://docs.photonvision.org/en/v2026.3.2/docs/contributing/design-descriptions/time-sync.html">time synchronization</a>.</li>
+<li>Limelight’s <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-4">LL4 guide</a>, <a href="https://limelightvision.io/products/limelight-4">price and accelerators</a>, <a href="https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltags">tag targeting</a> and <a href="https://docs.limelightvision.io/docs/docs-limelight/pipeline-apriltag/apriltag-robot-localization-megatag2">MegaTag2</a>.</li>
+<li>Check the <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3">original LL3</a> against the <a href="https://limelightvision.io/products/limelight-3g">LL3G</a> and <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/limelight-3a">LL3A</a>. See <a href="https://docs.limelightvision.io/docs/docs-limelight/pipeline-neural/training-your-own-detector">training a detector</a>, <a href="https://docs.limelightvision.io/docs/docs-limelight/getting-started/pipelines">pipelines</a> and <a href="https://docs.limelightvision.io/docs/docs-limelight/software-change-log">software changes</a>.</li>
+<li>The Thrifty Bot’s <a href="https://www.thethriftybot.com/products/thriftiest-cam">Thriftiest Cam</a> and <a href="https://www.thethriftybot.com/products/thriftycam">ThriftyCam</a>, an <a href="https://www.pishop.us/product/sandisk-high-endurance-microsdhc-card-32gb-blank/">example memory card</a> and <a href="https://www.chiefdelphi.com/t/the-thrifty-bot-2025-2026-product-releases-updates/505971/374">the two teams’ test report</a>. See <a href="https://www.chiefdelphi.com/t/handling-varying-directional-lighting-with-4-corner-apriltag-cameras-photonvision-ov9281/526697">Team 7840’s four-corner example</a> with other USB cameras.</li>
+<li>PhotonVision’s <a href="https://docs.photonvision.org/en/latest/docs/quick-start/common-setups.html">computer guidance</a>, <a href="https://docs.photonvision.org/en/latest/docs/quick-start/camera-matching.html">camera matching</a> and <a href="https://docs.photonvision.org/en/latest/docs/apriltag-pipelines/multitag.html">multiple tags</a>. See also <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#maximum-power-output">Pi USB power</a>.</li>
+</ul></details>
+<p class="lesson-trail"><a href="lessons.html#optional">Optional activities</a> · <a href="advanced-4-apriltags.html">Advanced 4 after Advanced 1–3</a> · <a href="pose-lab.html">Pose lab</a> · <a href="camera-track.html">Camera checks after the capstone</a> · <a href="robot-dashboard.html">Practice robot dashboard</a></p>
+</main>
+<footer class="page-footer">Team 5675 · Mattawan, Michigan · December 2026<br><a href="index.html">Course home</a> · <a href="lessons.html">All lessons</a> · <a href="mentor-notes.html">For mentors</a><p class="artwork-credit">Team photo and logo from the <a href="https://wiredcatrobotics.org/">WiredCats</a>. The portrait is an AI-created learning illustration. <a href="assets/team/sources.json">Photo sources</a></p></footer>
+</div>
+</body>
+</html>

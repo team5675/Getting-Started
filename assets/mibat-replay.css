@@ -1,0 +1,62 @@
+/* A local, keyboard-friendly replay in the optional camera lesson. */
+#systemcore #mibat { scroll-margin-top:70px; }
+#systemcore #mibat h4 { margin:4px 0 8px; }
+#mb-live { margin:16px 0; }
+#mb-live [hidden] { display:none; }
+#mb-live button {
+  font:inherit; font-size:15px; font-weight:700; line-height:1.2; min-height:42px;
+  background:white; color:#075850; border:1px solid #4b827e; padding:9px 15px;
+  cursor:pointer; border-radius:8px; margin:0;
+}
+#mb-live button:hover { background:#dcf5ee; }
+#mb-live #mb-next { color:white; background:#075f59; }
+#mb-live button:disabled { opacity:.55; cursor:default; }
+#mb-live .mb-steps { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 8px; align-items:center; }
+#mb-live #mb-count { margin:0; text-align:center; font-size:16px; }
+#mb-live #mb-step { grid-column:1/-1; margin:0 0 6px; }
+#mb-live .mb-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:14px; align-items:stretch; }
+#mb-live .mb-screen { color:white; background:#102a40; border-radius:12px; padding:11px; align-self:start; }
+#mb-live .mb-time, #mb-live .mb-legend, #mb-live .mb-nav { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+#mb-live .mb-time { justify-content:space-between; font-size:15px; }
+#mb-live .mb-time b { color:#94ecd6; }
+#mb-live .mb-legend { font-size:14px; margin-top:4px; min-height:24px; }
+#mb-live .mb-legend span::before { content:""; display:inline-block; width:11px; height:11px; margin-right:6px; background:#b587ff; }
+#mb-live .mb-legend span:nth-child(2)::before { background:transparent; border:2px solid white; }
+#mb-live .mb-legend span:nth-child(3)::before { background:#60e5ff; }
+#mb-live .mb-legend span:nth-child(4)::before { border-radius:50%; background:none; border:2px solid #ffc35b; }
+#mb-live .mb-reading { background:white; border:1px solid #b8d0e1; border-radius:12px; padding:18px; }
+#mb-live #mb-head { display:block; line-height:1.27; font-size:22px; margin:6px 0 12px; }
+#mb-live #mb-pos { background:#f0eafd; color:#4d2d82; border-radius:7px; padding:9px; font-weight:750; font-variant-numeric:tabular-nums; font-size:17px; }
+#mb-live #mb-seen { display:block; color:#0d575e; margin:12px 0 0; font-size:15px; line-height:1.45; }
+#mb-live #mb-watch { padding:10px 12px; color:#124042; background:#e2f5f0; border-left:4px solid #0b6f63; font-size:16px; line-height:1.45; }
+#mb-live .mb-nav { margin:12px 0; gap:8px; }
+#mibat #mb-open { font-weight:700; text-underline-offset:3px; }
+#mibat #v15 { scroll-margin-top:70px; margin-top:22px; }
+#mibat .mb-viewer { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:start; gap:16px; }
+#mibat .mb-viewer figure { padding:0; margin:0; background:transparent; border:0; box-shadow:none; }
+#mibat .mb-viewer img { display:block; background:white; width:100%; height:auto; box-sizing:border-box; border:1px solid #b8d0e1; border-radius:10px; }
+#mibat .mb-viewer figcaption { padding:8px 2px; font-size:15px; text-align:left; line-height:1.5; color:#244766; }
+#mibat .mb-viewer p { margin-top:5px; }
+@media(max-width:790px) {
+  #mibat .mb-viewer { grid-template-columns:minmax(0,1fr); }
+}
+#mb-live #mb-preview { padding:12px 14px; background:#fff6e9; border-radius:10px; }
+#mb-live #mb-preview label { display:flex; gap:9px; align-items:center; margin:0; cursor:pointer; line-height:1.4; }
+#mb-live #mb-model { width:20px; height:20px; flex:none; margin:0; accent-color:#075f59; }
+#systemcore #mb-live #mb-preview p { margin:6px 0 0; font-size:15px; }
+#mb-live[data-preview=true] #mb-kind { color:#914209; }
+#mibat .mb-samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(90px,1fr)); gap:6px; }
+#mibat .mb-samples div { background:#eef5fb; padding:8px 4px; text-align:center; color:#244766; border-radius:7px; font-size:14px; }
+#mibat .mb-samples b { display:block; font-size:16px; color:#4d2d82; font-variant-numeric:tabular-nums; }
+@media(max-width:800px) {
+  #mb-live .mb-grid { grid-template-columns:minmax(0,1fr); gap:10px; }
+  #mb-live .mb-screen { width:100%; max-width:450px; justify-self:center; box-sizing:border-box; }
+}
+@media(max-width:485px) {
+  #mb-live .mb-reading, #mb-live #mb-preview { padding:11px; }
+  #mb-live .mb-screen { padding:8px; }
+  #mb-live button { font-size:14px; padding:7px 9px; }
+  #mb-live #mb-head { font-size:19px; }
+  #mb-live #mb-pos, #mb-live #mb-count { font-size:15px; }
+  #mb-live .mb-time { font-size:14px; }
+}
