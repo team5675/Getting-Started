@@ -194,12 +194,15 @@ Open [Log Replay v15.1](log-replay.html) from the home navigation. The course
 edition runs in the browser and starts with selected MiBAT E3 signals. The
 [five-row log lesson](log-reading-lab.html#replay-v15) keeps its original
 independent exercise. The [camera lesson](camera-choices.html#v15) links
-each of eleven E11 readings to the viewer. Use Examples to switch runs or
-Open logs for a local file. The example menu includes two clearly labeled
+each of eleven E11 readings to the viewer. Use **Examples · 6 matches** for
+MiBAT E3, E8, E11, E13, E14 and E15, or **Open logs** for a local file.
+E14 has two choices. Its camera file ends during auto and there are too few
+shared events to verify the two clocks. The menu also includes two labeled
 synthetic recordings. The original logs, v11, helper and archives stay local.
 
-The viewer is one self-contained HTML file. Its optional course links need
-the other site pages. Build the course edition from the reviewed v15.1 release
+E3, E11 and both synthetic examples are embedded in the viewer. Keep the five
+files in `assets/replay/` with it to open the other matches on demand. Its
+course links need the other site pages. Build from the v15.1 HTML and offline ZIP
 with `python site/build_log_replay.py` at the workspace root. Use `--check`
 to compare it without writing. Keep the four screenshots in assets with the
 lessons. Update them from the viewer if the display or example data changes.
