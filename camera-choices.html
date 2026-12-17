@@ -17,7 +17,9 @@
 <script defer src="assets/camera-coverage.js?v=degrees"></script>
 <script defer src="assets/camera-choices.js?v=fusion"></script>
 <script defer src="assets/systemcore-pose.js"></script>
-<script defer src="assets/mibat-replay.js"></script>
+<script defer src="assets/mibat-e11.js"></script>
+<script defer src="assets/mibat-replay.js?v=shared"></script>
+<script defer src="assets/vision-tool.js"></script>
 </head>
 <body data-course-track="explore">
 <a class="skip-link" href="#main-content">Skip to content</a>
@@ -30,6 +32,7 @@
 <p class="lede">We own three Limelight 4s. If we ask one to find objects, who watches the field? Make a case for keeping, rearranging or adding cameras.</p>
 </header>
 <section class="start-card" aria-label="Your task">
+<p><strong>New to vision?</strong> <a href="vision-lab.html">From pose to log</a> combines the map, AprilTags, camera placement and log review on one page. Try it in 10–15 minutes before the design challenge.</p>
 <p><strong>You have a vote.</strong> Work with a partner for about 25 minutes. Use this page and a pencil. You won’t need a robot, a login or a download. The examples run here in your browser.</p>
 <p>First, explain how a robot can know where it is. Then try losing a camera. Finish with a <a href="#decision">recommendation</a> that names a cost, a risk and a test that could change your mind. Spending $0 is a valid choice.</p>
 <p>Have five more minutes? <a href="#coverage">Move the cameras on a robot</a> and see which blind spots you can close.</p>
@@ -183,7 +186,7 @@
 <button type="button" id="mb-auto">Auto</button>
 <button type="button" id="mb-turn">Left turn</button>
 </div>
-<p><a id="mb-open" href="log-replay.html?run=E11&amp;moment=1" target="_blank" rel="noopener">Open recorded moment 1 in Log Replay v15.1 ↗</a> · <a href="#v15">How to read it</a></p>
+<p><a id="mb-lab" href="vision-lab.html?moment=1#review">Explore this moment in the one-page lab</a> · <a id="mb-open" href="log-replay.html?run=E11&amp;moment=1" target="_blank" rel="noopener">Open recorded moment 1 in Log Replay v15.1 ↗</a> · <a href="#v15">How to read it</a></p>
 <div id="mb-preview">
 <label for="mb-model"><input type="checkbox" id="mb-model"> Try today’s MT1 rule on these startup pictures</label>
 <p>Choose Power on and tap Next. The preview starts at zero and checks only the pictures shown here. Assume a fresh seed request, a working camera and all other checks passing. At auto, the preview ends and we show the recording again. Our practice robot keeps its trusted heading.</p>
@@ -672,6 +675,7 @@
 
 <section id="coverage" aria-labelledby="coverage-title">
 <h3 id="coverage-title">Where are the blind spots?</h3>
+<p>Prefer a real target? <a href="vision-lab.html#placement">Aim a lens at #23 during our E11 turn</a> and compare your prediction with the camera log.</p>
 <p>Look straight down at the robot. Each fan starts at a lens. Its width is the camera’s <strong>field of view</strong>. Where fans cross, two or more cameras can see the same spot. The striped gaps are <strong>blind spots</strong> for the job you chose.</p>
 <p>Imagine walking in a circle 1 metre from the robot’s center. One lap is <strong>360°</strong>. The lab checks one point per degree. How much of the circle can one camera see? Where do two or more cameras see the same point?</p>
 <noscript><p>To try this on paper, draw the robot and give a partner two paper fans, each about a quarter of a circle. Point them forward from different corners. Turn them toward each other. Where do they overlap? What did you lose on the sides? Turn on JavaScript to move all seven plans on screen.</p></noscript>

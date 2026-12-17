@@ -188,6 +188,22 @@ and the mentor note), `practice-bot-transfer.html` (an "At the robot" box with a
 December status card (the October one is kept, collapsed, as superseded). Listed under `reference`
 in `../course-route.json`.
 
+## From pose to log
+
+Use [one MiBAT E11 match](vision-lab.html) for a 10–15 minute introduction.
+Students can read a pose, explain why a tag might be rejected, compare camera
+and wheel estimates and test a hypothetical camera direction. Ask them to
+defend a claim from two timestamps. Try moments 8–9 for the position shift
+and 10–11 for the left turn. The start mark is the planned target. No one
+measured the robot's true position at each stop.
+
+The two full activities and Log Replay load on demand. Close a tool to return
+to the map. The original seven-plan camera comparison and pose sliders keep
+their settings while this page is open. Only the match moment and chapter
+are shareable in a website link. Log Replay opens at the selected moment
+and can then run on its own. The original Java work, camera challenge, E3
+worksheet and course steps keep their prerequisites and independent exercises.
+
 ## Log Replay v15.1 on the site
 
 Open [Log Replay v15.1](log-replay.html) from the home navigation. The course
@@ -236,7 +252,8 @@ do not require installing PhotonVision or changing any practice robot software.
 Start with the five-minute [MiBAT E11 replay](camera-choices.html#mibat).
 Compare the 2026 field readings with a preview of today's MT1 rule. Ask a
 partner to find the first target, explain why one tag can be ambiguous and
-compare a steady dot with a measured position. Keep `assets/mibat-replay.js`
+compare a steady dot with a measured position. Keep the shared E11 samples
+in `assets/mibat-e11.js` alongside `assets/mibat-replay.js`
 and `assets/mibat-replay.css` with the page. The numbers are included in the
 replay, so students don't need to download a log. The map illustrates Elastic.
 The recording cannot establish true position or identify every accepted fix.

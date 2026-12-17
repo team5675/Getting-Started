@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From pose to log · Team 5675</title>
+<link rel="icon" href="assets/team/wired-icon.webp" type="image/webp">
+<link rel="stylesheet" href="style.css?v=20261014">
+<link rel="stylesheet" href="assets/course.css?v=20261014">
+<link rel="stylesheet" href="assets/identity.css?v=20261014team">
+<link rel="stylesheet" href="assets/vision-lab.css">
+<script defer src="assets/mibat-e11.js"></script>
+<script defer src="assets/vision-lab.js"></script>
+</head>
+<body class="vision-lab">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="wrap">
+<nav class="site-nav" aria-label="Main navigation"><a class="brand" href="index.html" aria-label="WiredCats Team 5675 programming lab home"><img src="assets/team/wired-logo.webp" width="650" height="216" alt=""><span>PROGRAMMING LAB<small>TEAM 5675 · MATTAWAN, MI</small></span></a><a href="index.html">Start here</a><a href="lessons.html">Lessons</a><a href="help.html">Help &amp; words</a><a href="team-examples.html">Team examples</a></nav>
+<main id="main-content" tabindex="-1">
+<header class="vl-intro">
+<div class="eyebrow">From pose to log &nbsp; / &nbsp; MiBAT E11 · 2026</div>
+<h1>How did the robot find itself?</h1>
+<p>Follow 11 moments from the first dot on the map to a left turn that reveals a tag. About 10–15 minutes. No robot needed.</p>
+</header>
+<div id="lab" hidden>
+<nav class="chapters" aria-label="Explore one match">
+<button id="pose" type="button"><span>1</span>Pose</button>
+<button id="tags" type="button"><span>2</span>AprilTags</button>
+<button id="fusion" type="button"><span>3</span>Corrections</button>
+<button id="placement" type="button"><span>4</span>Placement</button>
+<button id="review" type="button"><span>5</span>Log review</button>
+</nav>
+<div class="stations">
+<div class="visual">
+<div class="vl-field">
+<div class="vl-clock"><b id="phase"></b><span id="time"></span></div>
+<svg id="field" viewBox="0 0 540 412" role="img" aria-labelledby="map-title description">
+<title id="map-title">The blue end of the field, seen from above</title>
+<desc id="description"></desc>
+<defs>
+<pattern id="squares" x="54" y="15" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" stroke="#446079" stroke-width="1.5" fill="none"/></pattern>
+<clipPath id="carpet"><rect x="54" y="15" width="440" height="352"/></clipPath>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V8" stroke="#68879d" stroke-width="3"/></pattern>
+</defs>
+<rect x="54" y="15" width="440" height="352" fill="#17354d"/>
+<rect x="54" y="15" width="440" height="352" fill="url(#squares)" stroke="#7591a9"/>
+<path d="M54 15V367" stroke="#58a9fc" stroke-width="8"/>
+<path d="M454 15V367" stroke="#8ca7ba" stroke-dasharray="6 6" stroke-width="2"/>
+<g fill="url(#hatch)" stroke="#9db7c9"><rect x="231" y="163" width="53" height="53" rx="4"/><path d="M242 15h31v37h-31ZM242 367h31v-37h-31Z"/></g>
+<g font-size="15" text-anchor="middle" font-weight="650" fill="#daebfa">
+<text x="258" y="195" stroke="#17354d" stroke-width="4" paint-order="stroke">HUB</text>
+<text x="28" y="22">8</text><text x="28" y="107">6</text><text x="28" y="196">4</text><text x="28" y="284">2</text>
+<text x="42" y="399">0, 0</text><text x="142" y="399">2</text><text x="230" y="399">4</text><text x="318" y="399">6</text><text x="406" y="399">8</text><text x="494" y="399">10</text>
+<text x="17" y="151">Y ↑</text><text x="476" y="391" transform="translate(-19 8)">X →</text>
+</g>
+<g id="axes"><path id="measure" fill="none" stroke="#e9fcff" stroke-width="2.4" stroke-dasharray="6 5"/></g>
+<g id="start-mark" fill="none" stroke="white" stroke-width="2.6"><rect x="-19" y="-19" width="38" height="38" rx="3"/><path d="M13 0H26" stroke-width="4"/></g>
+<g id="start-note"><path d="M230 102L286 77H326" stroke="white" stroke-width="1.8" fill="none"/><text x="332" y="82" fill="white" font-size="17" font-weight="700">Auto target</text></g>
+<g clip-path="url(#carpet)"><path id="fan" fill="#4cf4d4" fill-opacity=".19" stroke="#74ffe1" stroke-width="2"/><path id="axis" stroke="#74ffe1" fill="none" stroke-width="2" stroke-dasharray="8 6"/></g>
+<g id="landmarks"></g>
+<g id="wheel" stroke="#fec767" stroke-width="3" fill="#18344d"><circle r="11"/><path d="M-6 0H6M0-6V6"/></g>
+<g id="robot"><rect x="-17" y="-15" width="34" height="30" rx="5" fill="#8950dd" stroke="#ebdfff" stroke-width="2"/><path d="M-12 -14h8m8 0h8M-12 14h8m8 0h8" stroke="#452875" stroke-width="5"/><path d="M-10 0H12M3-8L12 0 3 8" fill="none" stroke="white" stroke-width="3.5" stroke-linejoin="round"/></g>
+<circle id="lens" r="5" fill="#77ffe0" stroke="#073f41" stroke-width="2"/>
+</svg>
+<div class="vl-key"><span>Robot estimate</span><span id="extra-key"></span><span>1 m grid</span></div>
+</div>
+<dl class="readings">
+<div><dt>X · across</dt><dd id="x"></dd></div><div><dt>Y · up</dt><dd id="y"></dd></div><div><dt>Heading</dt><dd id="angle"></dd></div>
+</dl>
+<div class="sight"><b>Camera reports</b><span id="seen"></span></div>
+<div class="scrub"><label for="moment">Moment <b id="position"></b></label><input id="moment" type="range" min="1" max="11" step="1" value="1"><span id="elapsed"></span></div>
+</div>
+<div class="vl-story">
+<div id="current" aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="topic"></div><h2 id="question" tabindex="-1"></h2>
+<p id="explain"></p><p id="readout"></p>
+</div>
+<div id="trust" class="experiment" hidden>
+<b>Try one update · illustration</b>
+<label for="gain">Share of the X gap to use <output id="weight" for="gain"></output></label>
+<input type="range" id="gain" min="0" max="100" value="33">
+<p id="blended"></p>
+</div>
+<div class="experiment" id="mount" hidden>
+<b>Design a view of #23 · model</b>
+<label for="spot">Mount location</label>
+<select id="spot"><option value="0">Center</option><option value="0.30">30 cm forward</option><option value="-0.30">30 cm back</option></select>
+<label for="yaw">Point the lens <output id="aim" for="yaw"></output></label>
+<input id="yaw" type="range" min="-180" max="180" step="1" value="130">
+<div class="vl-row"><button type="button" id="forward">Front 0°</button><button type="button" id="rear">Rear 180°</button><button type="button" id="restore">Reset 130°</button></div>
+<p id="prediction" role="status"></p>
+</div>
+<div id="pairs" class="experiment" hidden>
+<label for="compare">Compare two recorded moments</label>
+<select id="compare"><option value="1">1–2 · First sighting</option><option value="3">3–4 · Four hub tags</option><option value="4">4–5 · Auto begins</option><option value="6">6–7 · Tags return</option><option value="8">8–9 · Position shift</option><option value="10">10–11 · Left turn</option></select>
+<div class="vl-row"><button type="button" id="earlier"></button><button type="button" id="later"></button></div>
+<div id="difference"></div>
+</div>
+<div id="challenge">
+<p id="prompt"></p>
+<details id="answer"><summary>Check your thinking</summary><p id="reason"></p></details>
+</div>
+<div class="vl-move"><button type="button" id="previous">← Back</button><button type="button" id="advance"></button></div>
+</div>
+</div>
+<section id="evidence" hidden aria-label="Log evidence">
+<h2>Read the two rows together</h2>
+<p>These are samples from the match. Choose a time to put that row on the map. The clock counts seconds from the start of the log.</p>
+<div id="rows"></div>
+<p><b>Make a claim.</b> Give both times, one number that changed and one thing we still need to measure on the carpet. Try another pair before you decide where to mount a camera.</p>
+<details><summary>Would you trust the new view as much as the four hub tags?</summary>
+<p>Compare moments 5 and 11. At auto start the Hailo camera reported four tags averaging 1.44 m away. After the turn the shooter camera reported one tag 3.43 m away. If both readings pass the checks, our practice code gives the closer group more influence. Being visible is only the first test.</p>
+<p>Try a real mount at two measured spots. Keep the robot still at each. Compare both the number of sightings and the distance between the reported position and the measured mark. Which mount would you keep?</p></details>
+</section>
+<div class="inspect"><button id="launch" type="button" aria-controls="viewer" aria-expanded="false"></button><a id="separate" href="log-replay.html?run=E11&amp;moment=1" target="_blank" rel="noopener">Open in a separate tab ↗</a></div>
+<div class="inspect" id="tools">
+<b>Optional activities on this page</b>
+<button type="button" aria-haspopup="dialog" data-tool="planner">Place cameras · 7 plans</button>
+<button type="button" aria-haspopup="dialog" data-tool="sliders">Pose lab · Advanced 4–6</button>
+</div>
+<dialog id="workshop" aria-labelledby="tool-title">
+<form method="dialog"><strong id="tool-title"></strong><button type="submit" autofocus>Return to E11</button></form>
+</dialog>
+<div id="viewer" hidden>
+<div class="vl-viewer-head"><b id="opened"></b><button type="button" id="close-log">Return to my map ↑</button></div>
+<p>The full viewer has its own clock. Under the field, compare X, Y and heading with your selected row. The two original position traces start at different places, so the raw gap includes that offset.</p>
+<div id="frame"></div>
+</div>
+</div>
+<noscript><section class="start-card"><h2>From an estimate to evidence</h2><p>With JavaScript, you can step through the map, change a mount and open the full replay here. On paper, try this pair of readings.</p><p>At 260.600 s the estimated heading was −178.3° with no tag reported. At 261.280 s the heading was −147.3° and the shooter camera reported #23. How far left did the robot turn? Does this prove the camera corrected its position?</p><details><summary>Check your thinking</summary><p>About 31° left. A sighting gives the code a chance to correct the estimate. We need more evidence to know which readings the code used.</p></details></section></noscript>
+<details class="vl-depth">
+<summary>Explore the full lessons and practice exercises</summary>
+<ul>
+<li><a href="advanced-1-field-pose.html">Pose and coordinates</a> · <a href="advanced-3-odometry.html">Wheels and gyro</a> · <a href="advanced-4-apriltags.html">AprilTags and mounts</a></li>
+<li><a href="advanced-5-fusion.html">Pose fusion</a> · <a href="advanced-6-timestamps.html">Late readings</a> · <a href="pose-lab.html">Pose sliders</a></li>
+<li><a href="camera-choices.html#coverage">Place cameras in all seven plans</a> · <a href="camera-choices.html#systemcore">SystemCore and MT1</a> · <a href="camera-track.html">Test a mount</a></li>
+<li><a href="log-reading-lab.html">Read five changes from E3</a> · <a href="log-replay.html">Explore all six matches</a></li>
+</ul>
+<p>These are the same eleven samples as the <a href="camera-choices.html#mibat">camera lesson</a>. The diagram enlarges the robot and shows selected landmarks on the 2026 welded field. The planned auto target is shown early for comparison. The example lens and trust slider are experiments. Neither changes the log.</p>
+</details>
+</main>
+</div>
+</body></html>

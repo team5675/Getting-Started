@@ -189,6 +189,7 @@ label:has(>#pwEventFilter),#pwEventFilter{display:block;min-width:0;max-width:10
 <main class="workbench">
 <nav class="courseJump" aria-label="Getting Started">
 <a href="index.html">← Course home</a>
+<a id="visionLabLink" href="vision-lab.html">Pose to log · E11</a>
 <a href="camera-choices.html#mibat">E11 camera lesson</a>
 <a href="log-reading-lab.html">E3 log lab</a>
 <label id="e11Bar" hidden>E11 moment
@@ -4381,6 +4382,11 @@ let originals=[],activeAlignment={},lastAnimation;
 
 const e11Times=[10.5, 22.98, 24, 50, 210.74553, 211.94553, 213.99553, 219.64553, 221.14553, 260.6, 261.28];
 const request=new URLSearchParams(location.search);
+// Inside the lab, keep the moment picker but avoid opening the course inside itself.
+if(window.self!==window.top){
+  document.querySelectorAll('.courseJump a').forEach(link=>link.hidden=true);
+  document.querySelectorAll('#originNote a').forEach(link=>link.target='_blank');
+}
 const courseRuns={"E3": "E3/", "E8": "E8/", "E11": "E11/", "E13": "E13/", "E14-FRC": "E14-FRC", "E14-AKIT": "E14-AKIT", "E15": "E15/"};
 const run=request.get('run');
 const initial=Object.hasOwn(courseRuns,run)?courseRuns[run]:run==='E14'?'E14-FRC':'E3/';
@@ -4474,6 +4480,8 @@ function render(){
   $('originNote').hidden=!hasE11() || !$('matchStart').disabled;
   const index=e11Times.findIndex(t=>Math.abs(time-t)<0.000001);
   $('e11Stop').value=index<0?'':String(index+1);
+  const labUrl=hasE11() && index>=0 ? 'vision-lab.html?moment='+(index+1)+'#review' : 'vision-lab.html';
+  if($('visionLabLink').getAttribute('href')!==labUrl)$('visionLabLink').href=labUrl;
   if(!S){PowerUI.render();CameraUI.render();return;}$('cursorLabel').textContent=fmt(time,3)+' s';$('modePill').textContent=PowerUI.ctx?.modeAt(time)||'unknown';PowerUI.render();CameraUI.render();lesson.render(view);if(view==='signals'){drawRaw('A');drawRaw('B');}}
 function pause(){playing=false;cancelAnimationFrame(lastAnimation);$('play').textContent='Play';}
 function frame(now){if(!playing)return;if(lastFrame)time+=(now-lastFrame)/1000*Number($('speed').value);lastFrame=now;setTime(Math.min(time,range[1]));if(time>=range[1])pause();else lastAnimation=requestAnimationFrame(frame);}
